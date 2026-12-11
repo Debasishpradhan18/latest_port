@@ -116,10 +116,10 @@ export function PortfolioExperience() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip">
-      <CustomCursor disabled={sceneOnly} />
+      <CustomCursor />
 
-      {/* Persistent ThreeUI Temple Night Scene */}
-      <TempleBackground sceneOnly={sceneOnly} />
+      {/* Persistent Temple Night Artwork Background */}
+      <TempleBackground sceneOnly={sceneOnly} scrollProgress={scrollProgress} />
 
       {/* Top Hairline Scroll Progress */}
       <ScrollProgress progress={scrollProgress} hidden={sceneOnly} />

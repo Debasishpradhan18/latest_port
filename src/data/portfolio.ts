@@ -66,6 +66,10 @@ export interface PortfolioData {
     heroLabel: string;
     heroDescription: string;
     /**
+     * Background artwork path rendered persistently behind the portfolio.
+     */
+    backgroundImageUrl: string;
+    /**
      * Set to a valid image path (e.g. "/images/portrait.jpg") to reveal
      * the optional portrait slot in the hero section. Leave null to keep hidden.
      */
@@ -110,6 +114,7 @@ export const portfolioData: PortfolioData = {
     heroLabel: "PORTFOLIO / DEVELOPER",
     heroDescription:
       "Final-year Computer Science Engineering student exploring software development, building web applications and solving problems through code.",
+    backgroundImageUrl: "/images/temple-night-bg.jpg",
     portraitUrl: null,
     portraitAlt: "Portrait of Debasish Pradhan",
   },
