@@ -1,48 +1,65 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { GraduationCap, Sparkles } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { portfolioData } from "@/data/portfolio";
-import { GlassCard } from "./GlassCard";
 
 export function About() {
   const sectionRef = useRef<HTMLElement>(null);
-  const cardWrapRef = useRef<HTMLDivElement>(null);
+  const leftPanelRef = useRef<HTMLDivElement>(null);
+  const rightPanelRef = useRef<HTMLDivElement>(null);
 
   const { about } = portfolioData;
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const section = sectionRef.current;
-    const cardWrap = cardWrapRef.current;
-    if (!section || !cardWrap) return;
+    const leftPanel = leftPanelRef.current;
+    const rightPanel = rightPanelRef.current;
+    if (!section || !leftPanel || !rightPanel) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (reducedMotion) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        cardWrap,
+        leftPanel,
+        { rotateY: 8, rotateX: 4, y: 36, opacity: 0 },
         {
-          x: -56,
-          z: -110,
-          rotateY: 16,
-          rotateX: 4,
-          opacity: 0,
-        },
-        {
-          x: 0,
-          z: 0,
           rotateY: 0,
           rotateX: 0,
+          y: 0,
           opacity: 1,
-          ease: "power2.out",
+          duration: 0.85,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: section,
-            start: "top 82%",
-            end: "center 52%",
-            scrub: 0.75,
+            start: "top 78%",
+            end: "center 60%",
+            scrub: 0.65,
+          },
+        },
+      );
+
+      gsap.fromTo(
+        rightPanel,
+        { rotateY: -8, rotateX: 4, y: 54, opacity: 0 },
+        {
+          rotateY: 0,
+          rotateX: 0,
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 78%",
+            end: "center 55%",
+            scrub: 0.65,
           },
         },
       );
@@ -56,64 +73,116 @@ export function About() {
       id="about"
       ref={sectionRef}
       aria-label="About Debasish Pradhan"
-      className="pointer-events-none perspective-stage relative z-10 flex min-h-[100svh] w-full items-center px-5 py-24 sm:px-8 lg:px-16"
+      className="relative px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32"
+      style={{ perspective: "1400px" }}
     >
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center lg:grid-cols-12">
-        <div
-          ref={cardWrapRef}
-          className="pointer-events-auto lg:col-span-6 will-change-transform"
-          style={{ transformStyle: "preserve-3d" }}
-        >
-          <GlassCard className="p-7 sm:p-10" tiltIntensity={5}>
-            <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-5">
-              <div>
-                <div className="flex items-center gap-2.5">
-                  <span className="font-tech-mono text-[11px] tracking-[0.26em] text-[#F5B76B]">
-                    02
-                  </span>
-                  <span className="h-[1px] w-4 bg-[#F5B76B]/50" />
-                  <span className="text-xs tracking-widest text-[#94A8BF]">
-                    {about.japaneseLabel}
-                  </span>
-                </div>
-                <h2 className="font-display-serif mt-2 text-3xl font-medium tracking-tight text-[#F2F0EA] sm:text-4xl">
-                  {about.heading}
-                </h2>
-              </div>
-              <span
-                aria-hidden="true"
-                className="flex h-8 w-8 items-center justify-center rounded-md border border-[#C94B3C]/45 bg-[#C94B3C]/10 font-seal-serif text-xs text-[#C94B3C]"
+      <div className="mx-auto max-w-[1280px]">
+        {/* Section Header + Intro */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <span className="font-tech-mono text-xs font-medium tracking-[0.22em] text-[#847568] uppercase">
+              {about.label}
+            </span>
+            <h2 className="font-heading-sans mt-4 text-[clamp(2.65rem,4.7vw,4.5rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-[#1C1009]">
+              <span className="block">{about.headingTop}</span>
+              <span className="text-espresso-orange-gradient block pb-1">
+                {about.headingAccent}
+              </span>
+            </h2>
+          </div>
+
+          <div className="space-y-4 lg:col-span-5">
+            {about.paragraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className="text-[clamp(1rem,1.1vw,1.15rem)] leading-relaxed text-[#847568]"
               >
-                志
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+
+        {/* Asymmetrical Contrasting Panels */}
+        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+          {/* Panel 1: Warm Cream Recessed Soft UI */}
+          <div
+            ref={leftPanelRef}
+            className="soft-recessed rounded-[28px] p-8 sm:p-10 lg:col-span-5 will-change-transform"
+            style={{ transformStyle: "preserve-3d" }}
+          >
+            <div className="flex items-center justify-between">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFFCF8] text-[#41230F] shadow-[0_8px_18px_rgba(65,35,15,0.08)]">
+                <GraduationCap className="h-5 w-5 text-[#F58A1F]" />
+              </span>
+              <span className="font-tech-mono text-[11px] tracking-[0.2em] text-[#847568] uppercase">
+                Profile
               </span>
             </div>
 
-            <div className="space-y-4 text-sm leading-7 text-[#F2F0EA]/85 sm:text-[15px]">
-              {about.paragraphs.map((paragraph, index) => (
-                <p key={index} className="text-[#F2F0EA]/85">
-                  {paragraph}
-                </p>
+            <h3 className="font-heading-sans mt-7 text-2xl font-bold tracking-tight text-[#1C1009] sm:text-3xl">
+              {about.backgroundPanel.title}
+            </h3>
+
+            <ul className="mt-6 divide-y divide-[#41230F]/10 border-t border-[#41230F]/10">
+              {about.backgroundPanel.items.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-3 py-4 text-base font-medium text-[#1C1009]"
+                >
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#F58A1F]" />
+                  <span>{item}</span>
+                </li>
               ))}
+            </ul>
+          </div>
+
+          {/* Panel 2: Deep Chocolate Gradient with Warm Orange Glow */}
+          <div
+            ref={rightPanelRef}
+            className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#2B1508] via-[#41230F] to-[#1C1009] p-8 text-[#FFFCF8] shadow-[0_28px_60px_rgba(28,16,9,0.22),inset_0_1px_1px_rgba(255,213,162,0.28)] sm:p-10 lg:col-span-7 will-change-transform"
+            style={{ transformStyle: "preserve-3d" }}
+          >
+            {/* Warm orange ambient light */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-16 h-72 w-72 rounded-full opacity-55 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(245, 138, 31, 0.55) 0%, rgba(255, 213, 162, 0.14) 55%, transparent 75%)",
+              }}
+            />
+
+            <div className="relative z-10 flex items-center justify-between">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md">
+                <Sparkles className="h-5 w-5 text-[#FFD5A2]" />
+              </span>
+              <span className="font-tech-mono text-[11px] tracking-[0.2em] text-[#FFD5A2]/80 uppercase">
+                Focus Areas
+              </span>
             </div>
 
-            <dl className="mt-8 divide-y divide-white/10 border-t border-white/10">
-              {about.rows.map((row) => (
+            <h3 className="font-heading-sans relative z-10 mt-7 text-2xl font-bold tracking-tight text-[#FFFCF8] sm:text-3xl">
+              {about.enjoyPanel.title}
+            </h3>
+
+            <div className="relative z-10 mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {about.enjoyPanel.items.map((item, idx) => (
                 <div
-                  key={row.label}
-                  className="flex items-center justify-between gap-4 py-3.5 text-xs sm:text-sm"
+                  key={item}
+                  className="rounded-2xl border border-white/12 bg-white/[0.06] px-5 py-4 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.14)] transition-transform duration-300 hover:-translate-y-0.5 hover:border-[#FFD5A2]/35"
                 >
-                  <dt className="font-tech-mono tracking-wider text-[#94A8BF] uppercase">
-                    {row.label}
-                  </dt>
-                  <dd className="font-medium text-[#F2F0EA]">{row.value}</dd>
+                  <span className="font-tech-mono text-[10px] tracking-[0.2em] text-[#F58A1F]">
+                    0{idx + 1}
+                  </span>
+                  <p className="mt-1.5 text-base font-medium text-[#FFFCF8]">
+                    {item}
+                  </p>
                 </div>
               ))}
-            </dl>
-          </GlassCard>
+            </div>
+          </div>
         </div>
-
-        {/* Right space intentionally left clear so the Temple Night scene remains focal */}
-        <div className="hidden lg:col-span-6 lg:block" aria-hidden="true" />
       </div>
     </section>
   );

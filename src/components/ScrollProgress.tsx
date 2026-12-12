@@ -1,25 +1,47 @@
 "use client";
 
-interface ScrollProgressProps {
-  progress: number;
-  hidden?: boolean;
-}
+import { useEffect, useState } from "react";
 
-export function ScrollProgress({ progress, hidden = false }: ScrollProgressProps) {
-  const clamped = Math.max(0, Math.min(1, progress));
+export function ScrollProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      setProgress(Math.max(0, Math.min(1, window.scrollY / maxScroll)));
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
 
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed top-0 right-0 left-0 z-40 h-[2px] bg-white/[0.04] transition-opacity duration-500 ${
-        hidden ? "opacity-0" : "opacity-100"
-      }`}
+      className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[3px] bg-[#41230F]/[0.06]"
     >
       <div
-        className="h-full origin-left bg-gradient-to-r from-[#C94B3C] via-[#F5B76B] to-[#F2F0EA]/90 shadow-[0_0_12px_rgba(245,183,107,0.55)]"
+        className="h-full origin-left bg-gradient-to-r from-[#41230F] via-[#F58A1F] to-[#FFD5A2]"
         style={{
-          transform: `scaleX(${clamped.toFixed(4)})`,
-          transition: "transform 80ms linear",
+          transform: `scaleX(${progress.toFixed(4)})`,
+          transition: "transform 70ms linear",
         }}
       />
     </div>

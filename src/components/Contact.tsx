@@ -1,90 +1,50 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
 import { ArrowUp, FileText, Mail } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "./SkillIcons";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FaLinkedinIn } from "react-icons/fa6";
+import { SiGithub } from "react-icons/si";
 import { portfolioData } from "@/data/portfolio";
-import { GlassCard } from "./GlassCard";
-import { MagneticButton } from "./MagneticButton";
+import { PremiumButton } from "./PremiumButton";
+import { useSmoothScroll } from "./SmoothScrollProvider";
 
-interface ContactProps {
-  onBackToTop: () => void;
-}
+export function Contact() {
+  const { contact } = portfolioData;
+  const { scrollTo } = useSmoothScroll();
 
-const emptySubscribe = () => () => {};
+  const emailHref = contact.links.email?.trim()
+    ? contact.links.email.startsWith("mailto:")
+      ? contact.links.email
+      : `mailto:${contact.links.email.trim()}`
+    : "";
 
-export function Contact({ onBackToTop }: ContactProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const currentYear = useSyncExternalStore(
-    emptySubscribe,
-    () => new Date().getFullYear(),
-    () => 2026,
-  );
-
-  const { contact, identity } = portfolioData;
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const section = sectionRef.current;
-    const panel = panelRef.current;
-    if (!section || !panel) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        panel,
-        { y: 36, z: -80, scale: 0.94, opacity: 0 },
-        {
-          y: 0,
-          z: 0,
-          scale: 1,
-          opacity: 1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 82%",
-            end: "center 60%",
-            scrub: 0.75,
-          },
-        },
-      );
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
-
-  const configuredLinks = [
-    contact.links.email?.trim()
+  const availableLinks = [
+    emailHref
       ? {
           key: "email",
-          label: "Email",
-          href: contact.links.email.startsWith("mailto:")
-            ? contact.links.email
-            : `mailto:${contact.links.email}`,
-          icon: Mail,
+          label: "Email Me",
+          href: emailHref,
+          variant: "primary" as const,
+          Icon: Mail,
           external: false,
-        }
-      : null,
-    contact.links.github?.trim()
-      ? {
-          key: "github",
-          label: "GitHub",
-          href: contact.links.github,
-          icon: GitHubIcon,
-          external: true,
         }
       : null,
     contact.links.linkedin?.trim()
       ? {
           key: "linkedin",
           label: "LinkedIn",
-          href: contact.links.linkedin,
-          icon: LinkedInIcon,
+          href: contact.links.linkedin.trim(),
+          variant: "secondary" as const,
+          Icon: FaLinkedinIn,
+          external: true,
+        }
+      : null,
+    contact.links.github?.trim()
+      ? {
+          key: "github",
+          label: "GitHub",
+          href: contact.links.github.trim(),
+          variant: "secondary" as const,
+          Icon: SiGithub,
           external: true,
         }
       : null,
@@ -92,8 +52,9 @@ export function Contact({ onBackToTop }: ContactProps) {
       ? {
           key: "resume",
           label: "Resume",
-          href: contact.links.resume,
-          icon: FileText,
+          href: contact.links.resume.trim(),
+          variant: "secondary" as const,
+          Icon: FileText,
           external: true,
         }
       : null,
@@ -102,77 +63,82 @@ export function Contact({ onBackToTop }: ContactProps) {
   return (
     <section
       id="contact"
-      ref={sectionRef}
-      aria-label="Contact"
-      className="pointer-events-none perspective-stage relative z-10 flex min-h-[100svh] w-full flex-col justify-between px-5 pt-28 pb-10 sm:px-8 lg:px-16"
+      aria-label="Get in touch"
+      className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
     >
-      <div className="my-auto flex w-full items-center justify-center">
+      <div className="soft-raised relative mx-auto max-w-[1280px] overflow-hidden rounded-[36px] px-7 py-14 sm:rounded-[44px] sm:px-14 sm:py-20">
+        {/* Warm diffused peach & orange ambient glow */}
         <div
-          ref={panelRef}
-          className="pointer-events-auto w-full max-w-2xl will-change-transform"
-          style={{ transformStyle: "preserve-3d" }}
-        >
-          <GlassCard className="p-8 text-center sm:p-12" tiltIntensity={4}>
-            <div className="inline-flex items-center gap-2.5">
-              <span className="font-tech-mono text-[11px] tracking-[0.26em] text-[#F5B76B]">
-                05
-              </span>
-              <span className="h-[1px] w-4 bg-[#F5B76B]/50" />
-              <span className="text-xs tracking-widest text-[#94A8BF]">
-                {contact.japaneseLabel}
-              </span>
-            </div>
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-[-6%] h-[420px] w-[420px] rounded-full opacity-75 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(245, 138, 31, 0.34) 0%, rgba(255, 213, 162, 0.72) 48%, transparent 74%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-[-6%] h-[320px] w-[320px] rounded-full opacity-60 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(255, 213, 162, 0.85) 0%, transparent 70%)",
+          }}
+        />
 
-            <h2 className="font-display-serif mt-4 text-4xl font-medium tracking-tight text-[#F2F0EA] sm:text-5xl">
-              {contact.heading}
+        <div className="relative z-10 flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <span className="font-tech-mono text-xs font-medium tracking-[0.22em] text-[#847568] uppercase">
+              {contact.label}
+            </span>
+
+            <h2 className="font-heading-sans mt-5 text-[clamp(2.75rem,5.2vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-[#1C1009]">
+              <span className="block">{contact.headingLine1}</span>
+              <span className="block">{contact.headingLine2}</span>
+              <span className="text-espresso-orange-gradient block pb-1">
+                {contact.headingAccent}
+              </span>
             </h2>
 
-            <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#94A8BF] sm:text-base">
-              {contact.message}
+            <p className="mt-6 max-w-lg text-[clamp(1rem,1.2vw,1.2rem)] leading-relaxed text-[#847568]">
+              {contact.supportingText}
             </p>
 
-            {configuredLinks.length > 0 && (
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                {configuredLinks.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <MagneticButton
-                      key={item.key}
-                      href={item.href}
-                      target={item.external ? "_blank" : undefined}
-                      rel={item.external ? "noopener noreferrer" : undefined}
-                      className="gap-2 rounded-full border border-white/15 bg-white/[0.05] px-5 py-2.5 text-sm font-medium text-[#F2F0EA] transition-colors hover:border-[#F5B76B]/55 hover:bg-[#F5B76B]/14 hover:text-[#F5B76B]"
-                    >
+            {availableLinks.length > 0 && (
+              <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+                {availableLinks.map(({ key, label, href, variant, Icon, external }) => (
+                  <PremiumButton
+                    key={key}
+                    variant={variant}
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    className="w-full sm:w-auto"
+                  >
+                    <span className="inline-flex items-center gap-2">
                       <Icon className="h-4 w-4" />
-                      <span>{item.label}</span>
-                    </MagneticButton>
-                  );
-                })}
+                      <span>{label}</span>
+                    </span>
+                  </PremiumButton>
+                ))}
               </div>
             )}
+          </div>
 
-            <div className="mt-9 flex justify-center border-t border-white/10 pt-7">
-              <MagneticButton
-                onClick={onBackToTop}
-                ariaLabel="Back to top"
-                className="gap-2 rounded-full border border-[#F5B76B]/40 bg-[#F5B76B]/12 px-6 py-2.5 text-xs font-medium tracking-wider text-[#F2F0EA] uppercase transition-colors hover:border-[#F5B76B] hover:bg-[#F5B76B]/22"
-              >
-                <ArrowUp className="h-3.5 w-3.5 text-[#F5B76B]" />
+          <div className="shrink-0">
+            <PremiumButton
+              variant="secondary"
+              onClick={() => scrollTo(0)}
+              ariaLabel="Back to top"
+              className="w-full sm:w-auto"
+            >
+              <span className="inline-flex items-center gap-2">
+                <ArrowUp className="h-4 w-4 text-[#F58A1F]" />
                 <span>Back to Top</span>
-              </MagneticButton>
-            </div>
-          </GlassCard>
+              </span>
+            </PremiumButton>
+          </div>
         </div>
       </div>
-
-      <footer className="pointer-events-auto mx-auto mt-10 flex w-full max-w-6xl items-center justify-between border-t border-white/10 pt-6 text-xs text-[#94A8BF]/80">
-        <span>
-          © {currentYear} {identity.name}
-        </span>
-        <span className="font-tech-mono text-[10px] tracking-[0.22em] text-[#94A8BF]/65">
-          {identity.title.toUpperCase()}
-        </span>
-      </footer>
     </section>
   );
 }

@@ -19,228 +19,273 @@ export interface SkillItem {
   name: string;
   category: SkillCategory;
   icon: SkillIconKey;
-  japaneseTag: string;
+  shortLabel: string;
 }
 
 export interface ProjectItem {
   id: string;
   number: string;
   title: string;
-  japaneseLabel: string;
   description: string;
   extendedOverview?: string;
+  /**
+   * Optional screenshot path (e.g. "/images/erp-preview.png").
+   * Leave null to display the bespoke decorative geometric artwork cover.
+   */
   screenshotUrl?: string | null;
   technologies?: string[];
   githubUrl?: string;
   liveUrl?: string;
-  accentHue: "gold" | "vermilion";
+  artworkStyle: "amber" | "smoky";
 }
 
 export interface ContactLinks {
   email?: string;
-  github?: string;
   linkedin?: string;
+  github?: string;
   resume?: string;
 }
 
-export interface AboutRow {
-  label: string;
-  value: string;
-}
-
-export interface ChapterMeta {
+export interface NavItem {
   id: string;
-  number: string;
   label: string;
-  japanese: string;
 }
 
-export interface PortfolioData {
+export interface PortfolioConfig {
   identity: {
     monogram: string;
-    name: string;
-    firstName: string;
-    lastName: string;
-    title: string;
+    wordmark: string;
+    fullName: string;
+    professionalTitle: string;
     education: string;
-    heroLabel: string;
-    heroDescription: string;
+    heroBadge: string;
+    heroIntro: string;
     /**
-     * Background artwork path rendered persistently behind the portfolio.
-     */
-    backgroundImageUrl: string;
-    /**
-     * Set to a valid image path (e.g. "/images/portrait.jpg") to reveal
-     * the optional portrait slot in the hero section. Leave null to keep hidden.
+     * Place your cutout portrait at public/images/profile.png and set this to
+     * "/images/profile.png". Leave null to show the sculpted DP monogram fallback.
      */
     portraitUrl: string | null;
     portraitAlt: string;
   };
-  chapters: ChapterMeta[];
+  navigation: NavItem[];
+  marquee: {
+    rowOne: Array<{ name: string; icon: SkillIconKey }>;
+    rowTwo: Array<{ name: string; icon: "mongodb" | "mysql" | "ds" | "algo" }>;
+  };
   about: {
-    japaneseLabel: string;
-    heading: string;
+    label: string;
+    headingTop: string;
+    headingAccent: string;
     paragraphs: string[];
-    rows: AboutRow[];
+    backgroundPanel: {
+      title: string;
+      items: string[];
+    };
+    enjoyPanel: {
+      title: string;
+      items: string[];
+    };
   };
   skills: {
-    japaneseLabel: string;
-    heading: string;
+    label: string;
+    headingTop: string;
+    headingBottom: string;
     subtitle: string;
     items: SkillItem[];
   };
   projects: {
-    japaneseLabel: string;
-    heading: string;
+    label: string;
+    headingTop: string;
+    headingBottom: string;
     subtitle: string;
     items: ProjectItem[];
   };
+  contrastBanner: {
+    headingTop: string;
+    headingAccent: string;
+    statement: string;
+  };
   contact: {
-    japaneseLabel: string;
-    heading: string;
-    message: string;
+    label: string;
+    headingLine1: string;
+    headingLine2: string;
+    headingAccent: string;
+    supportingText: string;
     links: ContactLinks;
   };
 }
 
-export const portfolioData: PortfolioData = {
+export const portfolioData: PortfolioConfig = {
   identity: {
     monogram: "DP",
-    name: "Debasish Pradhan",
-    firstName: "DEBASISH",
-    lastName: "PRADHAN",
-    title: "Developer",
-    education: "Final-year B.Tech Computer Science Engineering student",
-    heroLabel: "PORTFOLIO / DEVELOPER",
-    heroDescription:
-      "Final-year Computer Science Engineering student exploring software development, building web applications and solving problems through code.",
-    backgroundImageUrl: "/images/temple-night-bg.jpg",
+    wordmark: "Debasish",
+    fullName: "Debasish Pradhan",
+    professionalTitle: "Software Developer",
+    education: "Final-year B.Tech Computer Science Engineering student.",
+    heroBadge: "FINAL-YEAR CSE STUDENT",
+    heroIntro:
+      "I'm a software developer passionate about building web applications, solving problems and turning ideas into working software.",
     portraitUrl: null,
     portraitAlt: "Portrait of Debasish Pradhan",
   },
-  chapters: [
-    { id: "hero", number: "01", label: "Home", japanese: "序幕" },
-    { id: "about", number: "02", label: "About", japanese: "自己紹介" },
-    { id: "skills", number: "03", label: "Skills", japanese: "技術" },
-    { id: "projects", number: "04", label: "Projects", japanese: "作品" },
-    { id: "contact", number: "05", label: "Contact", japanese: "連絡" },
+  navigation: [
+    { id: "hero", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "skills", label: "Skills" },
+    { id: "projects", label: "Projects" },
+    { id: "contact", label: "Contact" },
   ],
-  about: {
-    japaneseLabel: "自己紹介",
-    heading: "About Me",
-    paragraphs: [
-      "I'm Debasish Pradhan, a final-year B.Tech Computer Science Engineering student with an interest in software development and problem-solving.",
-      "I enjoy building applications, working with databases and exploring how frontend and backend technologies come together to create useful software.",
+  marquee: {
+    rowOne: [
+      { name: "Python", icon: "python" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "React", icon: "react" },
+      { name: "Express.js", icon: "express" },
     ],
-    rows: [
-      { label: "Education", value: "B.Tech CSE" },
-      { label: "Current Stage", value: "Final Year" },
-      { label: "Focus", value: "Software Development" },
+    rowTwo: [
+      { name: "MongoDB", icon: "mongodb" },
+      { name: "MySQL", icon: "mysql" },
+      { name: "Data Structures", icon: "ds" },
+      { name: "Algorithms", icon: "algo" },
     ],
   },
+  about: {
+    label: "01 — ABOUT ME",
+    headingTop: "Curious by nature.",
+    headingAccent: "Developer by choice.",
+    paragraphs: [
+      "I'm Debasish Pradhan, a final-year B.Tech Computer Science Engineering student with a strong interest in software development and problem-solving.",
+      "I enjoy working with frontend technologies, backend systems and databases to understand how complete applications come together.",
+    ],
+    backgroundPanel: {
+      title: "My Background",
+      items: [
+        "B.Tech Computer Science Engineering",
+        "Final Year",
+        "Software Development",
+      ],
+    },
+    enjoyPanel: {
+      title: "What I Enjoy",
+      items: [
+        "Building web applications",
+        "Solving programming problems",
+        "Exploring backend development",
+        "Working with databases",
+      ],
+    },
+  },
   skills: {
-    japaneseLabel: "技術",
-    heading: "Technical Arsenal",
+    label: "02 — MY TOOLKIT",
+    headingTop: "The tools behind",
+    headingBottom: "my work.",
     subtitle:
-      "Core languages, frameworks, databases, and computer science foundations.",
+      "Select a category or click any orbital node to inspect the core technologies I work with.",
     items: [
       {
         id: "python",
         name: "Python",
         category: "Programming",
         icon: "python",
-        japaneseTag: "言語",
+        shortLabel: "PY",
       },
       {
         id: "javascript",
         name: "JavaScript",
         category: "Programming",
         icon: "javascript",
-        japaneseTag: "言語",
+        shortLabel: "JS",
       },
       {
         id: "react",
         name: "React.js",
         category: "Frontend",
         icon: "react",
-        japaneseTag: "画面",
+        shortLabel: "RE",
       },
       {
         id: "express",
         name: "Express.js",
         category: "Backend",
         icon: "express",
-        japaneseTag: "基盤",
-      },
-      {
-        id: "mysql",
-        name: "MySQL",
-        category: "Databases",
-        icon: "mysql",
-        japaneseTag: "記録",
+        shortLabel: "EX",
       },
       {
         id: "mongodb",
         name: "MongoDB",
         category: "Databases",
         icon: "mongodb",
-        japaneseTag: "記録",
+        shortLabel: "MG",
+      },
+      {
+        id: "mysql",
+        name: "MySQL",
+        category: "Databases",
+        icon: "mysql",
+        shortLabel: "SQL",
       },
       {
         id: "dsa",
         name: "Data Structures and Algorithms",
-        category: "Computer Science",
+        category: "Programming",
         icon: "dsa",
-        japaneseTag: "論理",
+        shortLabel: "DSA",
       },
     ],
   },
   projects: {
-    japaneseLabel: "作品",
-    heading: "Selected Works",
+    label: "03 — SELECTED PROJECTS",
+    headingTop: "Ideas turned",
+    headingBottom: "into reality.",
     subtitle:
-      "Scroll or navigate horizontally to explore selected software projects.",
+      "Scroll smoothly to move horizontally through selected software projects.",
     items: [
       {
         id: "erp-system",
         number: "01",
         title: "ERP System",
-        japaneseLabel: "作品一",
         description:
-          "Software project by Debasish Pradhan. Add project description, technology tags, screenshots, and repository links in src/data/portfolio.ts.",
+          "Software project by Debasish Pradhan. Editable overview, screenshot, technology tags, and links can be configured in src/data/portfolio.ts.",
         extendedOverview: "",
         screenshotUrl: null,
         technologies: [],
         githubUrl: "",
         liveUrl: "",
-        accentHue: "gold",
+        artworkStyle: "amber",
       },
       {
         id: "aurix",
         number: "02",
         title: "Aurix",
-        japaneseLabel: "作品二",
         description:
-          "Software project by Debasish Pradhan. Add project description, technology tags, screenshots, and repository links in src/data/portfolio.ts.",
+          "Software project by Debasish Pradhan. Editable overview, screenshot, technology tags, and links can be configured in src/data/portfolio.ts.",
         extendedOverview: "",
         screenshotUrl: null,
         technologies: [],
         githubUrl: "",
         liveUrl: "",
-        accentHue: "vermilion",
+        artworkStyle: "smoky",
       },
     ],
   },
+  contrastBanner: {
+    headingTop: "Always learning.",
+    headingAccent: "Always building.",
+    statement:
+      "Every project is an opportunity to learn something new, improve my approach and become a better developer.",
+  },
   contact: {
-    japaneseLabel: "連絡",
-    heading: "Let's Build Something.",
-    message:
-      "Have an idea, an opportunity, or simply want to connect? I'd love to hear from you.",
+    label: "04 — GET IN TOUCH",
+    headingLine1: "Let's build",
+    headingLine2: "something",
+    headingAccent: "together.",
+    supportingText:
+      "Have an interesting project, an opportunity or simply want to say hello? I'd love to hear from you.",
     links: {
-      // Populate any field below with a real address or URL to reveal it in the UI.
+      // Populate with your real email address, profile URLs, or "/resume.pdf" to reveal buttons.
       email: "",
-      github: "",
       linkedin: "",
+      github: "",
       resume: "",
     },
   },

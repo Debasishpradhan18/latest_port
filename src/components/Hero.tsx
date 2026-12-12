@@ -1,219 +1,175 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import Image from "next/image";
-import { ArrowDown, ArrowRight, User } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Code2, Cpu, Terminal } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { portfolioData } from "@/data/portfolio";
-import { MagneticButton } from "./MagneticButton";
+import { PortraitScene } from "./PortraitScene";
+import { PremiumButton } from "./PremiumButton";
+import { useSmoothScroll } from "./SmoothScrollProvider";
 
-interface HeroProps {
-  onNavigate: (chapterId: string) => void;
-}
-
-export function Hero({ onNavigate }: HeroProps) {
+export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
-  const scrollHintRef = useRef<HTMLDivElement>(null);
+  const textColRef = useRef<HTMLDivElement>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   const { identity } = portfolioData;
-  const hasPortrait = Boolean(identity.portraitUrl && identity.portraitUrl.trim().length > 0);
+  const { scrollTo } = useSmoothScroll();
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const section = sectionRef.current;
-    const content = contentRef.current;
-    if (!section || !content) return;
+    const textCol = textColRef.current;
+    if (!section || !textCol) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (reducedMotion) return;
 
     const ctx = gsap.context(() => {
-      const revealEls = content.querySelectorAll("[data-hero-reveal]");
+      const revealItems = textCol.querySelectorAll("[data-hero-stagger]");
       gsap.fromTo(
-        revealEls,
-        { y: 26, opacity: 0, rotateX: 8 },
+        revealItems,
+        { y: 22, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          rotateX: 0,
-          duration: 1.05,
-          stagger: 0.11,
+          duration: 0.85,
+          stagger: 0.08,
           ease: "power3.out",
-          delay: 0.15,
+          delay: 0.08,
         },
       );
 
       gsap.fromTo(
-        content,
-        { scale: 1, z: 0, opacity: 1, y: 0, filter: "blur(0px)" },
+        textCol,
+        { y: 0, opacity: 1, scale: 1 },
         {
-          scale: 1.07,
-          z: 90,
-          y: -48,
-          opacity: 0,
-          filter: "blur(4px)",
+          y: -36,
+          opacity: 0.25,
+          scale: 0.96,
           ease: "none",
           scrollTrigger: {
             trigger: section,
             start: "top top",
             end: "bottom top",
             scrub: true,
+            onUpdate: (self) => {
+              setScrollProgress(self.progress);
+            },
           },
         },
       );
-
-      if (portraitRef.current) {
-        gsap.fromTo(
-          portraitRef.current,
-          { scale: 1, y: 0, opacity: 1 },
-          {
-            scale: 1.04,
-            y: -32,
-            opacity: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top top",
-              end: "bottom top",
-              scrub: true,
-            },
-          },
-        );
-      }
-
-      if (scrollHintRef.current) {
-        gsap.to(scrollHintRef.current, {
-          opacity: 0,
-          y: 12,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "25% top",
-            scrub: true,
-          },
-        });
-      }
     }, section);
 
     return () => ctx.revert();
   }, []);
 
+  const focusLabels = [
+    { label: "Web Development", Icon: Code2 },
+    { label: "Problem Solving", Icon: Terminal },
+    { label: "Computer Science", Icon: Cpu },
+  ];
+
   return (
     <section
       id="hero"
       ref={sectionRef}
-      aria-label="Hero introduction"
-      className="pointer-events-none perspective-stage relative z-10 flex min-h-[100svh] w-full items-center px-5 pt-24 pb-20 sm:px-8 lg:px-16"
+      aria-label="Introduction"
+      className="relative overflow-hidden px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20 lg:px-8 lg:pt-16 lg:pb-24"
     >
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-12">
-        <div
-          ref={contentRef}
-          className="pointer-events-auto max-w-2xl will-change-transform"
-          style={{ transformStyle: "preserve-3d" }}
-        >
-          {/* Small label */}
-          <div
-            data-hero-reveal
-            className="mb-5 flex items-center gap-3"
-          >
-            <span className="inline-block h-[1px] w-7 bg-[#F5B76B]/75" />
-            <span className="font-tech-mono text-[11px] font-medium tracking-[0.28em] text-[#F5B76B]">
-              {identity.heroLabel}
-            </span>
-            <span className="text-xs text-[#94A8BF]/70">序幕</span>
-          </div>
+      {/* Subtle radial warm peach/orange diffused background light */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 right-[-10%] h-[520px] w-[520px] rounded-full opacity-60 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(255, 213, 162, 0.72) 0%, rgba(245, 138, 31, 0.14) 52%, transparent 74%)",
+        }}
+      />
 
-          {/* Large heading */}
-          <h1
-            data-hero-reveal
-            className="font-display-serif text-[clamp(3rem,7.8vw,6.25rem)] font-medium leading-[0.94] tracking-[-0.02em] text-[#F2F0EA] drop-shadow-[0_12px_36px_rgba(5,7,13,0.75)]"
-          >
-            <span className="block">{identity.firstName}</span>
-            <span className="block text-[#F2F0EA]/95">{identity.lastName}</span>
-          </h1>
-
-          {/* Subtitle */}
-          <p
-            data-hero-reveal
-            className="font-display-serif mt-4 text-2xl italic tracking-wide text-[#F5B76B]/95 sm:text-3xl"
-          >
-            {identity.title}
-          </p>
-
-          {/* Description */}
-          <p
-            data-hero-reveal
-            className="mt-5 max-w-xl text-sm leading-relaxed text-[#94A8BF] sm:text-base sm:leading-7"
-          >
-            {identity.heroDescription}
-          </p>
-
-          {/* Actions */}
-          <div
-            data-hero-reveal
-            className="mt-8 flex flex-wrap items-center gap-4"
-          >
-            <MagneticButton
-              onClick={() => onNavigate("projects")}
-              className="group gap-2.5 rounded-full border border-[#F5B76B]/45 bg-[#F5B76B]/14 px-6 py-3 text-sm font-medium text-[#F2F0EA] backdrop-blur-md transition-all duration-300 hover:border-[#F5B76B] hover:bg-[#F5B76B]/24 hover:shadow-[0_0_28px_-6px_rgba(245,183,107,0.45)]"
-            >
-              <span>Explore My Work</span>
-              <ArrowRight className="h-4 w-4 text-[#F5B76B] transition-transform duration-300 group-hover:translate-x-1" />
-            </MagneticButton>
-
-            <MagneticButton
-              onClick={() => onNavigate("about")}
-              className="group gap-2.5 rounded-full border border-white/15 bg-[#101827]/45 px-6 py-3 text-sm font-medium text-[#F2F0EA]/90 backdrop-blur-md transition-all duration-300 hover:border-[#F2F0EA]/35 hover:bg-[#101827]/70"
-            >
-              <User className="h-4 w-4 text-[#94A8BF] transition-colors group-hover:text-[#F5B76B]" />
-              <span>About Me</span>
-            </MagneticButton>
-          </div>
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        {/* LEFT COLUMN (Desktop) / SECOND (Mobile): Layered 3D Portrait Composition */}
+        <div className="order-2 lg:order-1 lg:col-span-5">
+          <PortraitScene scrollProgress={scrollProgress} />
         </div>
 
-        {/* Optional Portrait Slot — hidden until a real portraitUrl is configured */}
-        {hasPortrait && identity.portraitUrl && (
-          <div
-            ref={portraitRef}
-            className="pointer-events-auto hidden lg:block"
-          >
-            <div className="glass-surface overflow-hidden p-2">
-              <Image
-                src={identity.portraitUrl}
-                alt={identity.portraitAlt}
-                width={240}
-                height={288}
-                unoptimized
-                className="h-72 w-60 rounded-[14px] object-cover object-center"
-              />
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Bottom animated scroll indicator */}
-      <div
-        ref={scrollHintRef}
-        className="pointer-events-auto absolute inset-x-0 bottom-7 flex justify-center"
-      >
-        <button
-          type="button"
-          onClick={() => onNavigate("about")}
-          aria-label="Scroll to About section"
-          className="group flex flex-col items-center gap-2 text-[#94A8BF]/80 transition-colors hover:text-[#F5B76B]"
+        {/* RIGHT COLUMN (Desktop) / FIRST (Mobile): Editorial Introduction */}
+        <div
+          ref={textColRef}
+          className="order-1 lg:order-2 lg:col-span-7 lg:pl-6 will-change-transform"
         >
-          <span className="font-tech-mono text-[10px] tracking-[0.28em] uppercase">
-            Scroll
-          </span>
-          <span className="relative flex h-8 w-[1px] items-start justify-center overflow-hidden bg-white/15">
-            <span className="h-3 w-full animate-[scrollLine_2s_ease-in-out_infinite] bg-[#F5B76B]" />
-          </span>
-          <ArrowDown className="h-3 w-3 opacity-70 transition-transform duration-300 group-hover:translate-y-0.5" />
-        </button>
+          {/* Elevated pill badge */}
+          <div data-hero-stagger className="mb-6">
+            <span className="soft-raised inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-tech-mono text-[11px] font-medium tracking-[0.18em] text-[#41230F] uppercase">
+              <span className="h-2 w-2 rounded-full bg-[#F58A1F]" />
+              {identity.heroBadge}
+            </span>
+          </div>
+
+          {/* Main Heading */}
+          <h1
+            data-hero-stagger
+            className="font-heading-sans text-[clamp(2.85rem,6.3vw,6.25rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-[#1C1009]"
+          >
+            <span className="block">Hey, I&apos;m</span>
+            <span className="block">Debasish</span>
+            <span className="text-espresso-orange-gradient block pb-1">
+              Pradhan.
+            </span>
+          </h1>
+
+          {/* Professional Introduction */}
+          <p
+            data-hero-stagger
+            className="mt-6 max-w-xl text-[clamp(1rem,1.2vw,1.22rem)] leading-relaxed text-[#847568]"
+          >
+            {identity.heroIntro}
+          </p>
+
+          {/* Tactile Buttons */}
+          <div
+            data-hero-stagger
+            className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center"
+          >
+            <PremiumButton
+              variant="primary"
+              showArrow
+              onClick={() => scrollTo("#projects", -12)}
+              className="w-full sm:w-auto"
+            >
+              Explore My Work
+            </PremiumButton>
+
+            <PremiumButton
+              variant="secondary"
+              onClick={() => scrollTo("#contact", -12)}
+              className="w-full sm:w-auto"
+            >
+              Let&apos;s Connect
+            </PremiumButton>
+          </div>
+
+          {/* Minimal Icon Labels */}
+          <div
+            data-hero-stagger
+            className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#41230F]/10 pt-6"
+          >
+            {focusLabels.map(({ label, Icon }) => (
+              <div
+                key={label}
+                className="inline-flex items-center gap-2 text-xs font-medium text-[#847568] sm:text-sm"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F3EDE4] text-[#41230F] shadow-[inset_0_1px_2px_rgba(65,35,15,0.08)]">
+                  <Icon className="h-3.5 w-3.5 text-[#F58A1F]" />
+                </span>
+                <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
