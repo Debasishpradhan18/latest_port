@@ -5,7 +5,6 @@ import { portfolioData, type ProjectItem } from "@/data/portfolio";
 import { About } from "./About";
 import { ChapterIndicator } from "./ChapterIndicator";
 import { Contact } from "./Contact";
-import { CustomCursor } from "./CustomCursor";
 import { Hero } from "./Hero";
 import { HorizontalProjects } from "./HorizontalProjects";
 import { Navigation } from "./Navigation";
@@ -116,8 +115,6 @@ export function PortfolioExperience() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip">
-      <CustomCursor />
-
       {/* Persistent Temple Night Artwork Background */}
       <TempleBackground sceneOnly={sceneOnly} scrollProgress={scrollProgress} />
 
