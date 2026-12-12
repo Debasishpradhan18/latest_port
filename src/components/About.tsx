@@ -1,17 +1,20 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { GraduationCap, Sparkles } from "lucide-react";
+import { Download, GraduationCap, Sparkles } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { portfolioData } from "@/data/portfolio";
+import { PremiumButton } from "./PremiumButton";
 
-export function About() {
+export function About({ resumeUrl }: { resumeUrl?: string | null }) {
   const sectionRef = useRef<HTMLElement>(null);
   const leftPanelRef = useRef<HTMLDivElement>(null);
   const rightPanelRef = useRef<HTMLDivElement>(null);
 
-  const { about } = portfolioData;
+  const { about, contact } = portfolioData;
+  const resolvedResume =
+    resumeUrl?.trim() || contact.links.resume?.trim() || "";
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -73,17 +76,17 @@ export function About() {
       id="about"
       ref={sectionRef}
       aria-label="About Debasish Pradhan"
-      className="relative px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32"
+      className="relative px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
       style={{ perspective: "1400px" }}
     >
       <div className="mx-auto max-w-[1280px]">
         {/* Section Header + Intro */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <span className="font-tech-mono text-xs font-medium tracking-[0.22em] text-[#847568] uppercase">
+            <span className="font-tech-mono text-xs font-semibold tracking-[0.22em] text-[#67594D] uppercase">
               {about.label}
             </span>
-            <h2 className="font-heading-sans mt-4 text-[clamp(2.65rem,4.7vw,4.5rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-[#1C1009]">
+            <h2 className="font-heading-sans mt-3 text-[clamp(2.65rem,4.7vw,4.5rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-[#1C1009]">
               <span className="block">{about.headingTop}</span>
               <span className="text-espresso-orange-gradient block pb-1">
                 {about.headingAccent}
@@ -95,7 +98,7 @@ export function About() {
             {about.paragraphs.map((paragraph, index) => (
               <p
                 key={index}
-                className="text-[clamp(1rem,1.1vw,1.15rem)] leading-relaxed text-[#847568]"
+                className="text-[clamp(1rem,1.1vw,1.15rem)] leading-[1.65] text-[#67594D]"
               >
                 {paragraph}
               </p>
@@ -104,7 +107,7 @@ export function About() {
         </div>
 
         {/* Asymmetrical Contrasting Panels */}
-        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Panel 1: Warm Cream Recessed Soft UI */}
           <div
             ref={leftPanelRef}
@@ -115,7 +118,7 @@ export function About() {
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFFCF8] text-[#41230F] shadow-[0_8px_18px_rgba(65,35,15,0.08)]">
                 <GraduationCap className="h-5 w-5 text-[#F58A1F]" />
               </span>
-              <span className="font-tech-mono text-[11px] tracking-[0.2em] text-[#847568] uppercase">
+              <span className="font-tech-mono text-[11px] font-medium tracking-[0.2em] text-[#67594D] uppercase">
                 Profile
               </span>
             </div>
@@ -135,6 +138,22 @@ export function About() {
                 </li>
               ))}
             </ul>
+
+            {resolvedResume && (
+              <div className="mt-6 pt-2">
+                <PremiumButton
+                  variant="primary"
+                  href={resolvedResume}
+                  download="Debasish_Pradhan_Resume.pdf"
+                  className="w-full sm:w-auto"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                    <span>Download Resume</span>
+                  </span>
+                </PremiumButton>
+              </div>
+            )}
           </div>
 
           {/* Panel 2: Deep Chocolate Gradient with Warm Orange Glow */}

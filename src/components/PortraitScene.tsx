@@ -238,14 +238,14 @@ export function PortraitScene({ scrollProgress }: PortraitSceneProps) {
         )}
       </div>
 
-      {/* Layer 4: Floating Glass Badges */}
+      {/* Layer 4: Floating Translucent 3D Technology Badges & Icons */}
       <FloatingBadge
-        className="absolute top-8 left-1 z-20 sm:top-10 sm:left-0"
+        className="absolute top-6 left-1 z-20 sm:top-8 sm:left-0"
         style={{
           transform: `translate3d(${(badgeParallaxX * 0.9).toFixed(1)}px, ${(
             badgeParallaxY * 0.9 -
             scrollProgress * 46
-          ).toFixed(1)}px, 0)`,
+          ).toFixed(1)}px, 35px) rotateY(${(pointer.x * 6).toFixed(1)}deg)`,
         }}
       >
         <TechIcon icon="react" className="h-4 w-4" />
@@ -253,12 +253,12 @@ export function PortraitScene({ scrollProgress }: PortraitSceneProps) {
       </FloatingBadge>
 
       <FloatingBadge
-        className="absolute right-0 bottom-16 z-20 sm:right-2 sm:bottom-20"
+        className="absolute right-0 bottom-14 z-20 sm:right-2 sm:bottom-18"
         style={{
           transform: `translate3d(${(badgeParallaxX * -1.1).toFixed(1)}px, ${(
             badgeParallaxY * -0.95 -
             scrollProgress * 28
-          ).toFixed(1)}px, 0)`,
+          ).toFixed(1)}px, 45px) rotateY(${(pointer.x * -5).toFixed(1)}deg)`,
         }}
       >
         <TechIcon icon="python" className="h-4 w-4" />
@@ -266,12 +266,12 @@ export function PortraitScene({ scrollProgress }: PortraitSceneProps) {
       </FloatingBadge>
 
       <FloatingBadge
-        className="hidden sm:inline-flex absolute right-4 top-14 z-20"
+        className="hidden sm:inline-flex absolute right-2 top-12 z-20"
         style={{
           transform: `translate3d(${(badgeParallaxX * 0.75).toFixed(1)}px, ${(
             badgeParallaxY * -0.8 -
             scrollProgress * 60
-          ).toFixed(1)}px, 0)`,
+          ).toFixed(1)}px, 28px)`,
         }}
       >
         <span className="h-2 w-2 rounded-full bg-[#F58A1F]" />
@@ -279,6 +279,59 @@ export function PortraitScene({ scrollProgress }: PortraitSceneProps) {
           B.Tech CSE
         </span>
       </FloatingBadge>
+
+      {/* Translucent floating orbital tech icon pills */}
+      <div
+        aria-hidden="true"
+        className="luxury-glass pointer-events-none absolute top-1/2 -left-2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-2xl p-0 sm:left-1"
+        style={{
+          transform: `translate3d(${(badgeParallaxX * 1.25).toFixed(1)}px, ${(
+            badgeParallaxY * 0.65 -
+            scrollProgress * 52
+          ).toFixed(1)}px, 40px) rotate(${(pointer.x * 7).toFixed(1)}deg)`,
+        }}
+      >
+        <TechIcon icon="javascript" className="h-5 w-5" />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="luxury-glass pointer-events-none absolute bottom-10 left-4 z-20 flex h-11 w-11 items-center justify-center rounded-2xl p-0 sm:left-8"
+        style={{
+          transform: `translate3d(${(badgeParallaxX * -0.85).toFixed(1)}px, ${(
+            badgeParallaxY * 1.15 -
+            scrollProgress * 36
+          ).toFixed(1)}px, 32px) rotate(${(pointer.y * -6).toFixed(1)}deg)`,
+        }}
+      >
+        <TechIcon icon="mongodb" className="h-5 w-5" />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="luxury-glass pointer-events-none hidden sm:flex absolute top-1/2 -right-1 z-20 h-11 w-11 -translate-y-1/2 items-center justify-center rounded-2xl p-0"
+        style={{
+          transform: `translate3d(${(badgeParallaxX * -1.2).toFixed(1)}px, ${(
+            badgeParallaxY * -0.7 -
+            scrollProgress * 44
+          ).toFixed(1)}px, 42px) rotate(${(pointer.x * -6).toFixed(1)}deg)`,
+        }}
+      >
+        <TechIcon icon="express" className="h-5 w-5" />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="luxury-glass pointer-events-none hidden sm:flex absolute top-20 left-12 z-20 h-10 w-10 items-center justify-center rounded-2xl p-0"
+        style={{
+          transform: `translate3d(${(badgeParallaxX * 0.6).toFixed(1)}px, ${(
+            badgeParallaxY * 0.9 -
+            scrollProgress * 64
+          ).toFixed(1)}px, 24px)`,
+        }}
+      >
+        <TechIcon icon="mysql" className="h-4 w-4" />
+      </div>
     </div>
   );
 }

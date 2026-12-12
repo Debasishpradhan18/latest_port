@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="dpBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#41230F" />
+      <stop offset="100%" stop-color="#1C1009" />
+    </linearGradient>
+    <linearGradient id="dpDot" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFA743" />
+      <stop offset="100%" stop-color="#F58218" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#dpBg)" />
+  <text
+    x="30"
+    y="41"
+    text-anchor="middle"
+    fill="#FFFCF8"
+    font-family="Plus Jakarta Sans, Inter, Arial, sans-serif"
+    font-size="25"
+    font-weight="800"
+    letter-spacing="-1"
+  >
+    DP
+  </text>
+  <circle cx="50" cy="15" r="5" fill="url(#dpDot)" />
+</svg>

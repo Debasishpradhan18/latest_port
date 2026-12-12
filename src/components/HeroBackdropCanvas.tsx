@@ -1,8 +1,13 @@
 "use client";
 
-import React, { useMemo, useRef } from "react";
+import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Float, Lightformer } from "@react-three/drei";
+import {
+  ContactShadows,
+  Environment,
+  Float,
+  Lightformer,
+} from "@react-three/drei";
 import * as THREE from "three";
 
 interface HeroBackdropCanvasProps {
@@ -25,15 +30,15 @@ function OrganicAmberSculpture({
   const gemRef = useRef<THREE.Mesh>(null);
 
   const blobGeo = useMemo(() => {
-    const geo = new THREE.IcosahedronGeometry(1.42, 4);
+    const geo = new THREE.SphereGeometry(1.36, 96, 96);
     const pos = geo.attributes.position;
     const v = new THREE.Vector3();
     for (let i = 0; i < pos.count; i += 1) {
       v.fromBufferAttribute(pos, i);
       const wave =
         1 +
-        0.11 * Math.sin(v.x * 2.4 + 0.5) * Math.cos(v.y * 2.1) +
-        0.07 * Math.sin(v.z * 3.1);
+        0.09 * Math.sin(v.x * 2.1 + 0.4) * Math.cos(v.y * 2.0) +
+        0.055 * Math.sin(v.z * 2.8 + v.x * 1.2);
       v.multiplyScalar(wave);
       pos.setXYZ(i, v.x, v.y, v.z);
     }
@@ -44,8 +49,8 @@ function OrganicAmberSculpture({
   useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
     if (groupRef.current) {
-      const targetRotY = pointer.x * 0.28 + scrollProgress * 1.4;
-      const targetRotX = -pointer.y * 0.18;
+      const targetRotY = pointer.x * 0.26 + scrollProgress * 1.35;
+      const targetRotX = -pointer.y * 0.16;
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
         targetRotY,
@@ -59,74 +64,87 @@ function OrganicAmberSculpture({
     }
 
     if (blobRef.current) {
-      blobRef.current.rotation.z = t * 0.14;
-      blobRef.current.rotation.y = t * 0.18;
+      blobRef.current.rotation.z = t * 0.12;
+      blobRef.current.rotation.y = t * 0.16;
     }
     if (ringRef.current) {
-      ringRef.current.rotation.x = 1.08 + Math.sin(t * 0.45) * 0.12;
-      ringRef.current.rotation.z = t * 0.22;
+      ringRef.current.rotation.x = 1.1 + Math.sin(t * 0.45) * 0.12;
+      ringRef.current.rotation.z = t * 0.2;
     }
     if (orbRef.current) {
-      orbRef.current.position.y = 1.45 + Math.sin(t * 1.1) * 0.14;
+      orbRef.current.position.y = 1.48 + Math.sin(t * 1.05) * 0.14;
     }
     if (gemRef.current) {
-      gemRef.current.rotation.y = t * 0.5;
-      gemRef.current.rotation.x = t * 0.35;
+      gemRef.current.rotation.y = t * 0.42;
+      gemRef.current.rotation.x = t * 0.3;
     }
   });
 
   return (
     <group ref={groupRef}>
-      <Float speed={1.5} rotationIntensity={0.22} floatIntensity={0.35}>
+      <Float speed={1.4} rotationIntensity={0.18} floatIntensity={0.32}>
         <mesh ref={blobRef} geometry={blobGeo} castShadow receiveShadow>
           <meshPhysicalMaterial
             color="#FFC78B"
             emissive="#F58A1F"
             emissiveIntensity={0.14}
-            roughness={0.18}
-            metalness={0.05}
+            roughness={0.12}
+            metalness={0.04}
             clearcoat={1}
-            clearcoatRoughness={0.1}
-            ior={1.5}
-            reflectivity={0.9}
-            envMapIntensity={1.5}
+            clearcoatRoughness={0.07}
+            ior={1.52}
+            reflectivity={0.96}
+            envMapIntensity={1.8}
             transparent
-            opacity={0.88}
+            opacity={0.9}
           />
         </mesh>
       </Float>
 
-      {/* Subtle warm frosted ring */}
+      {/* High-resolution frosted halo ring */}
       <mesh ref={ringRef} position={[0, 0, -0.15]}>
-        <torusGeometry args={[1.95, 0.045, 20, 96]} />
+        <torusGeometry args={[1.92, 0.044, 36, 144]} />
         <meshPhysicalMaterial
           color="#FFFCF8"
-          roughness={0.18}
-          metalness={0.12}
-          clearcoat={0.85}
+          roughness={0.14}
+          metalness={0.14}
+          clearcoat={0.9}
+          envMapIntensity={1.5}
           transparent
-          opacity={0.78}
+          opacity={0.82}
         />
       </mesh>
 
-      {/* Small decorative geometric accents */}
-      <mesh ref={orbRef} position={[1.55, 1.45, 0.55]}>
-        <sphereGeometry args={[0.17, 24, 24]} />
-        <meshStandardMaterial
+      {/* Smooth amber accent sphere */}
+      <mesh ref={orbRef} position={[1.55, 1.48, 0.55]}>
+        <sphereGeometry args={[0.17, 48, 48]} />
+        <meshPhysicalMaterial
           color="#F58A1F"
-          roughness={0.22}
-          metalness={0.1}
+          roughness={0.16}
+          metalness={0.08}
+          clearcoat={0.9}
         />
       </mesh>
 
-      <mesh ref={gemRef} position={[-1.65, -1.25, 0.45]}>
-        <octahedronGeometry args={[0.2, 0]} />
-        <meshStandardMaterial
+      {/* Espresso accent capsule */}
+      <mesh ref={gemRef} position={[-1.62, -1.22, 0.45]}>
+        <capsuleGeometry args={[0.13, 0.18, 16, 32]} />
+        <meshPhysicalMaterial
           color="#41230F"
-          roughness={0.28}
-          metalness={0.35}
+          roughness={0.22}
+          metalness={0.28}
+          clearcoat={0.75}
         />
       </mesh>
+
+      <ContactShadows
+        position={[0, -1.95, 0]}
+        opacity={0.22}
+        scale={6.5}
+        blur={2.6}
+        far={4}
+        color="#41230F"
+      />
     </group>
   );
 }
@@ -144,28 +162,28 @@ export default function HeroBackdropCanvas({
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       className="h-full w-full"
     >
-      <ambientLight intensity={0.95} color="#FFF4E5" />
-      <directionalLight position={[4, 5, 5]} intensity={1.7} color="#FFFCF8" />
-      <pointLight position={[-4, -2, 3]} intensity={1.4} color="#F58A1F" />
+      <ambientLight intensity={0.9} color="#FFF4E5" />
+      <directionalLight position={[4, 6, 5]} intensity={1.8} color="#FFFCF8" />
+      <pointLight position={[-4, -2, 3]} intensity={1.5} color="#F58A1F" />
 
-      <Environment resolution={128}>
+      <Environment resolution={256}>
         <Lightformer
           form="circle"
-          intensity={2.4}
+          intensity={2.6}
           position={[4, 4, 4]}
           scale={5}
           color="#FFFCF8"
         />
         <Lightformer
           form="rect"
-          intensity={1.6}
+          intensity={1.7}
           position={[-5, 1, 2]}
           scale={[6, 4, 1]}
           color="#FFD5A2"
         />
         <Lightformer
           form="ring"
-          intensity={1.2}
+          intensity={1.3}
           position={[0, -4, 2]}
           scale={5}
           color="#F58A1F"

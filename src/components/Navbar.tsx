@@ -6,7 +6,7 @@ import { portfolioData } from "@/data/portfolio";
 import { PremiumButton } from "./PremiumButton";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 
-export function Navbar() {
+export function Navbar({ resumeUrl }: { resumeUrl?: string | null }) {
   const { identity, navigation, contact } = portfolioData;
   const { scrollTo } = useSmoothScroll();
 
@@ -14,7 +14,9 @@ export function Navbar() {
   const [activeId, setActiveId] = useState("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const hasResume = Boolean(contact.links.resume && contact.links.resume.trim());
+  const resolvedResume =
+    resumeUrl?.trim() || contact.links.resume?.trim() || "";
+  const hasResume = Boolean(resolvedResume);
 
   useEffect(() => {
     let rafId = 0;
@@ -118,7 +120,7 @@ export function Navbar() {
                     className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-300 ${
                       isActive
                         ? "bg-[#1C1009] text-[#FFFCF8] shadow-[0_6px_14px_rgba(28,16,9,0.22)]"
-                        : "text-[#847568] hover:text-[#1C1009]"
+                        : "text-[#67594D] hover:text-[#1C1009]"
                     }`}
                   >
                     {item.label}
@@ -130,16 +132,16 @@ export function Navbar() {
 
           {/* Right: Download Resume (when available) + Mobile Toggle */}
           <div className="flex items-center gap-2">
-            {hasResume && contact.links.resume ? (
+            {hasResume ? (
               <div className="hidden md:block">
                 <PremiumButton
                   variant="primary"
-                  href={contact.links.resume}
-                  download
+                  href={resolvedResume}
+                  download="Debasish_Pradhan_Resume.pdf"
                   className="px-5 py-2.5 text-xs sm:text-xs"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <Download className="h-3.5 w-3.5" />
+                    <Download className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
                     <span>Download Resume</span>
                   </span>
                 </PremiumButton>
@@ -206,16 +208,16 @@ export function Navbar() {
               })}
             </ul>
 
-            {hasResume && contact.links.resume && (
+            {hasResume && (
               <div className="mt-3 border-t border-[#41230F]/10 pt-3">
                 <PremiumButton
                   variant="primary"
-                  href={contact.links.resume}
-                  download
+                  href={resolvedResume}
+                  download="Debasish_Pradhan_Resume.pdf"
                   className="w-full justify-center"
                 >
                   <span className="inline-flex items-center gap-2">
-                    <Download className="h-4 w-4" />
+                    <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
                     <span>Download Resume</span>
                   </span>
                 </PremiumButton>

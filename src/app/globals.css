@@ -4,7 +4,7 @@
   --bg-primary: #faf6ef;
   --bg-secondary: #f3ede4;
   --text-primary: #1c1009;
-  --text-secondary: #847568;
+  --text-secondary: #67594d;
   --chocolate: #41230f;
   --orange-primary: #f58a1f;
   --peach-glow: #ffd5a2;
@@ -211,6 +211,27 @@ body {
 .marquee-wrapper:focus-within .marquee-track-left,
 .marquee-wrapper:focus-within .marquee-track-right {
   animation-play-state: paused;
+}
+
+/* Subtle loader progress bar */
+@keyframes loaderProgress {
+  0% {
+    transform: scaleX(0.08);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 /* Floating ambient keyframe */

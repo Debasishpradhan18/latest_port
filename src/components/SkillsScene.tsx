@@ -103,7 +103,7 @@ export function SkillsScene() {
       id="skills"
       ref={sectionRef}
       aria-label="Technical skills showcase"
-      className="relative px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32"
+      className="relative px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       {/* Subtle radial peach glow */}
       <div
@@ -119,16 +119,16 @@ export function SkillsScene() {
         {/* Header + Segmented Filter */}
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
-            <span className="font-tech-mono text-xs font-medium tracking-[0.22em] text-[#847568] uppercase">
+            <span className="font-tech-mono text-xs font-semibold tracking-[0.22em] text-[#67594D] uppercase">
               {skills.label}
             </span>
-            <h2 className="font-heading-sans mt-4 text-[clamp(2.65rem,4.7vw,4.5rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-[#1C1009]">
+            <h2 className="font-heading-sans mt-3 text-[clamp(2.65rem,4.7vw,4.5rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-[#1C1009]">
               <span className="block">{skills.headingTop}</span>
               <span className="text-espresso-orange-gradient block pb-1">
                 {skills.headingBottom}
               </span>
             </h2>
-            <p className="mt-4 max-w-lg text-base text-[#847568]">
+            <p className="mt-3 max-w-lg text-base leading-[1.65] text-[#67594D]">
               {skills.subtitle}
             </p>
           </div>
@@ -259,7 +259,7 @@ export function SkillsScene() {
                 <div>
                   <span
                     className={`font-tech-mono text-[10px] tracking-[0.18em] uppercase ${
-                      isSelected ? "text-[#FFD5A2]" : "text-[#847568]"
+                      isSelected ? "text-[#FFD5A2]" : "text-[#67594D]"
                     }`}
                   >
                     {skill.category}

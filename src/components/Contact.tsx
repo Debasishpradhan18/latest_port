@@ -470,7 +470,7 @@ export function Contact() {
       id="contact"
       ref={sectionRef}
       aria-label="Get in touch"
-      className="px-4 pt-16 pb-10 sm:px-6 sm:pt-24 sm:pb-14 lg:px-8"
+      className="px-4 pt-12 pb-8 sm:px-6 sm:pt-18 sm:pb-12 lg:px-8"
       style={{ perspective: "1200px" }}
     >
       <div className="soft-raised relative mx-auto max-w-[1280px] overflow-hidden rounded-[36px] px-6 py-12 sm:rounded-[44px] sm:px-10 sm:py-16 lg:px-14 lg:py-20">
@@ -497,13 +497,13 @@ export function Contact() {
         <div className="relative z-10 grid grid-cols-1 items-start gap-12 lg:grid-cols-[48fr_52fr] lg:items-center lg:gap-12">
           {/* LEFT SIDE — Heading, Contact Information, Social Buttons */}
           <div className="flex flex-col">
-            <span className="font-tech-mono text-xs font-medium tracking-[0.22em] text-[#847568] uppercase">
+            <span className="font-tech-mono text-xs font-semibold tracking-[0.22em] text-[#67594D] uppercase">
               {contact.label}
             </span>
 
             <h2
               ref={headingLinesRef}
-              className="font-heading-sans mt-5 text-[clamp(2.65rem,4.9vw,4.5rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-[#1C1009]"
+              className="font-heading-sans mt-4 text-[clamp(2.65rem,4.9vw,4.5rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-[#1C1009]"
             >
               <span data-heading-line className="block">
                 {contact.headingLine1}
@@ -519,7 +519,7 @@ export function Contact() {
               </span>
             </h2>
 
-            <p className="mt-5 max-w-lg text-[clamp(1rem,1.15vw,1.15rem)] leading-relaxed text-[#847568]">
+            <p className="mt-5 max-w-lg text-[clamp(1rem,1.15vw,1.15rem)] leading-[1.65] text-[#67594D]">
               {contact.supportingText}
             </p>
 
@@ -711,7 +711,7 @@ export function Contact() {
                 <h3 className="font-heading-sans text-2xl font-extrabold tracking-tight text-[#1C1009] sm:text-[28px]">
                   {contact.formHeading}
                 </h3>
-                <p className="mt-1.5 text-sm text-[#847568] sm:text-[15px]">
+                <p className="mt-1.5 text-sm text-[#67594D] sm:text-[15px]">
                   {contact.formSubheading}
                 </p>
               </div>
@@ -732,10 +732,10 @@ export function Contact() {
 
               <div className="space-y-4">
                 {/* 01. Full Name */}
-                <div>
+                <div className="group">
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-wide text-[#41230F]"
+                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-wide text-[#41230F] transition-colors group-focus-within:text-[#C85C0B]"
                   >
                     <span className="font-tech-mono text-[10px] text-[#F58A1F]">
                       01
@@ -772,10 +772,10 @@ export function Contact() {
                 </div>
 
                 {/* 02. Email Address */}
-                <div>
+                <div className="group">
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-wide text-[#41230F]"
+                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-wide text-[#41230F] transition-colors group-focus-within:text-[#C85C0B]"
                   >
                     <span className="font-tech-mono text-[10px] text-[#F58A1F]">
                       02
@@ -812,10 +812,10 @@ export function Contact() {
                 </div>
 
                 {/* 03. Subject */}
-                <div>
+                <div className="group">
                   <label
                     htmlFor="contact-subject"
-                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-wide text-[#41230F]"
+                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-wide text-[#41230F] transition-colors group-focus-within:text-[#C85C0B]"
                   >
                     <span className="font-tech-mono text-[10px] text-[#F58A1F]">
                       03
@@ -851,10 +851,10 @@ export function Contact() {
                 </div>
 
                 {/* 04. Message */}
-                <div>
+                <div className="group">
                   <label
                     htmlFor="contact-message"
-                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-wide text-[#41230F]"
+                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-wide text-[#41230F] transition-colors group-focus-within:text-[#C85C0B]"
                   >
                     <span className="font-tech-mono text-[10px] text-[#F58A1F]">
                       04
@@ -894,7 +894,7 @@ export function Contact() {
                 <div
                   role={submitStatus === "error" ? "alert" : "status"}
                   aria-live="polite"
-                  className={`mt-4 flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-xs font-medium sm:text-sm ${
+                  className={`mt-4 flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-xs font-medium animate-[fadeSlideUp_260ms_ease-out] sm:text-sm ${
                     submitStatus === "success"
                       ? "border-[#13AA52]/30 bg-[#13AA52]/10 text-[#155E34]"
                       : "border-[#C94B3C]/30 bg-[#C94B3C]/10 text-[#8F261A]"

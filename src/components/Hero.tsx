@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Code2, Cpu, Terminal } from "lucide-react";
+import { Code2, Cpu, Download, Terminal } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { portfolioData } from "@/data/portfolio";
@@ -9,13 +9,24 @@ import { PortraitScene } from "./PortraitScene";
 import { PremiumButton } from "./PremiumButton";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 
-export function Hero() {
+export function Hero({ resumeUrl }: { resumeUrl?: string | null }) {
   const sectionRef = useRef<HTMLElement>(null);
   const textColRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  const { identity } = portfolioData;
+  const { identity, contact } = portfolioData;
   const { scrollTo } = useSmoothScroll();
+  const resolvedResume =
+    resumeUrl?.trim() || contact.links.resume?.trim() || "";
+
+  const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (!sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+    const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+    sectionRef.current.style.setProperty("--hero-gx", `${x.toFixed(1)}%`);
+    sectionRef.current.style.setProperty("--hero-gy", `${y.toFixed(1)}%`);
+  };
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -77,9 +88,25 @@ export function Hero() {
     <section
       id="hero"
       ref={sectionRef}
+      onPointerMove={handleHeroPointerMove}
       aria-label="Introduction"
-      className="relative overflow-hidden px-4 pt-28 pb-14 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-24"
+      className="relative overflow-hidden px-4 pt-26 pb-10 sm:px-6 sm:pt-30 sm:pb-14 lg:px-8 lg:pt-34 lg:pb-16"
     >
+      {/* Subtle interactive background grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-65"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(65, 35, 15, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(65, 35, 15, 0.055) 1px, transparent 1px)",
+          backgroundSize: "52px 52px",
+          maskImage:
+            "radial-gradient(64% 62% at var(--hero-gx, 42%) var(--hero-gy, 46%), black 20%, transparent 82%)",
+          WebkitMaskImage:
+            "radial-gradient(64% 62% at var(--hero-gx, 42%) var(--hero-gy, 46%), black 20%, transparent 82%)",
+        }}
+      />
+
       {/* Subtle radial warm peach/orange diffused background light */}
       <div
         aria-hidden="true"
@@ -124,7 +151,7 @@ export function Hero() {
           {/* Professional Introduction */}
           <p
             data-hero-stagger
-            className="mt-6 max-w-xl text-[clamp(1rem,1.2vw,1.22rem)] leading-relaxed text-[#847568]"
+            className="mt-5 max-w-xl text-[clamp(1rem,1.2vw,1.22rem)] leading-[1.65] text-[#67594D]"
           >
             {identity.heroIntro}
           </p>
@@ -132,12 +159,12 @@ export function Hero() {
           {/* Tactile Buttons */}
           <div
             data-hero-stagger
-            className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center"
+            className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center"
           >
             <PremiumButton
               variant="primary"
               showArrow
-              onClick={() => scrollTo("#projects", -12)}
+              onClick={() => scrollTo("#projects", 0)}
               className="w-full sm:w-auto"
             >
               Explore My Work
@@ -145,22 +172,36 @@ export function Hero() {
 
             <PremiumButton
               variant="secondary"
-              onClick={() => scrollTo("#contact", -12)}
+              onClick={() => scrollTo("#contact", -88)}
               className="w-full sm:w-auto"
             >
               Let&apos;s Connect
             </PremiumButton>
+
+            {resolvedResume && (
+              <PremiumButton
+                variant="secondary"
+                href={resolvedResume}
+                download="Debasish_Pradhan_Resume.pdf"
+                className="w-full sm:w-auto"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Download className="h-4 w-4 text-[#F58A1F] transition-transform duration-300 group-hover:translate-y-0.5" />
+                  <span>Download Resume</span>
+                </span>
+              </PremiumButton>
+            )}
           </div>
 
           {/* Minimal Icon Labels */}
           <div
             data-hero-stagger
-            className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#41230F]/10 pt-6"
+            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#41230F]/10 pt-5"
           >
             {focusLabels.map(({ label, Icon }) => (
               <div
                 key={label}
-                className="inline-flex items-center gap-2 text-xs font-medium text-[#847568] sm:text-sm"
+                className="inline-flex items-center gap-2 text-xs font-medium text-[#67594D] sm:text-sm"
               >
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F3EDE4] text-[#41230F] shadow-[inset_0_1px_2px_rgba(65,35,15,0.08)]">
                   <Icon className="h-3.5 w-3.5 text-[#F58A1F]" />

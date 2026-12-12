@@ -32,7 +32,7 @@ export function TechnologyMarquee() {
   return (
     <section
       aria-label="Core technologies marquee"
-      className="marquee-wrapper relative py-10 sm:py-14"
+      className="marquee-wrapper relative py-7 sm:py-10"
     >
       {/* Edge fade masks */}
       <div
