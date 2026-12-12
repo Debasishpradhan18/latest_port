@@ -78,7 +78,7 @@ export function Hero() {
       id="hero"
       ref={sectionRef}
       aria-label="Introduction"
-      className="relative overflow-hidden px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20 lg:px-8 lg:pt-16 lg:pb-24"
+      className="relative overflow-hidden px-4 pt-28 pb-14 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-24"
     >
       {/* Subtle radial warm peach/orange diffused background light */}
       <div

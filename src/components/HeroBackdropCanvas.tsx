@@ -83,13 +83,15 @@ function OrganicAmberSculpture({
             color="#FFC78B"
             emissive="#F58A1F"
             emissiveIntensity={0.14}
-            roughness={0.22}
-            metalness={0.04}
+            roughness={0.18}
+            metalness={0.05}
             clearcoat={1}
-            clearcoatRoughness={0.12}
-            ior={1.45}
-            thickness={1.4}
-            transmission={0.25}
+            clearcoatRoughness={0.1}
+            ior={1.5}
+            reflectivity={0.9}
+            envMapIntensity={1.5}
+            transparent
+            opacity={0.88}
           />
         </mesh>
       </Float>

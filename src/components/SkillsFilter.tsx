@@ -36,7 +36,7 @@ export function SkillsFilter({ selected, onSelect }: SkillsFilterProps) {
             role="tab"
             aria-selected={active}
             onClick={() => onSelect(tab)}
-            className={`rounded-full px-4 py-2 text-xs font-semibold tracking-tight transition-all duration-300 sm:px-5 sm:text-sm ${
+            className={`rounded-full px-4 py-2 text-xs font-semibold tracking-tight transition-colors duration-200 sm:px-5 sm:text-sm ${
               active
                 ? "bg-gradient-to-b from-[#41230F] to-[#1C1009] text-[#FFFCF8] shadow-[0_10px_22px_rgba(28,16,9,0.22),inset_0_1px_1px_rgba(255,213,162,0.3)]"
                 : "text-[#847568] hover:text-[#1C1009]"

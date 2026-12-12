@@ -53,14 +53,16 @@ function AmberGlassSculpture({
           <meshPhysicalMaterial
             color="#FFD099"
             emissive="#F58A1F"
-            emissiveIntensity={0.08}
-            roughness={0.08}
-            metalness={0.04}
-            transmission={0.78}
-            thickness={1.8}
+            emissiveIntensity={0.12}
+            roughness={0.1}
+            metalness={0.06}
             ior={1.52}
+            reflectivity={0.95}
+            envMapIntensity={1.7}
             clearcoat={1}
             clearcoatRoughness={0.06}
+            transparent
+            opacity={0.74}
           />
         </mesh>
 

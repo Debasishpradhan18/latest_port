@@ -70,7 +70,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 px-4 pt-4 sm:px-6 lg:px-8">
+    <header className="pointer-events-none fixed top-0 right-0 left-0 z-40 px-4 pt-4 sm:px-6 lg:px-8">
       <div
         className={`mx-auto transition-all duration-500 ease-out ${
           scrolled ? "max-w-[980px]" : "max-w-[1280px]"
@@ -78,7 +78,7 @@ export function Navbar() {
       >
         <nav
           aria-label="Primary navigation"
-          className={`flex items-center justify-between rounded-full transition-all duration-500 ease-out ${
+          className={`pointer-events-auto flex items-center justify-between rounded-full transition-all duration-500 ease-out ${
             scrolled
               ? "bg-[#FFFCF8]/78 px-4 py-2.5 backdrop-blur-[20px] backdrop-saturate-[145%] border border-white/85 shadow-[0_18px_42px_rgba(65,35,15,0.10),0_4px_12px_rgba(65,35,15,0.06),inset_0_1px_1px_rgba(255,255,255,0.95)]"
               : "bg-transparent px-2 py-3 border border-transparent"
