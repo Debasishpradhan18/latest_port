@@ -148,7 +148,7 @@ export function Navbar() {
               <div className="hidden md:block">
                 <PremiumButton
                   variant="secondary"
-                  onClick={() => handleNavClick("contact")}
+                  onClick={() => handleNavClick("contact-form")}
                   className="px-5 py-2.5 text-xs sm:text-xs"
                 >
                   Let&apos;s Talk

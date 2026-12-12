@@ -111,6 +111,12 @@ export interface PortfolioConfig {
     headingLine2: string;
     headingAccent: string;
     supportingText: string;
+    email: string;
+    phone: string;
+    phoneHref: string;
+    location: string;
+    formHeading: string;
+    formSubheading: string;
     links: ContactLinks;
   };
 }
@@ -280,12 +286,18 @@ export const portfolioData: PortfolioConfig = {
     headingLine2: "something",
     headingAccent: "together.",
     supportingText:
-      "Have an interesting project, an opportunity or simply want to say hello? I'd love to hear from you.",
+      "Have a project in mind, an exciting opportunity, or just want to say hello? I'm always happy to connect and explore new possibilities.",
+    email: "debasishpradhan826@gmail.com",
+    phone: "+91 9692710803",
+    phoneHref: "tel:+919692710803",
+    location: "Bhubaneswar, Odisha, India",
+    formHeading: "Send me a message.",
+    formSubheading: "Let's turn your ideas into something meaningful.",
     links: {
-      // Populate with your real email address, profile URLs, or "/resume.pdf" to reveal buttons.
-      email: "",
-      linkedin: "",
-      github: "",
+      email: "debasishpradhan826@gmail.com",
+      linkedin: "https://www.linkedin.com/in/debasish-pradhan-a142b2329/",
+      github: "https://github.com/Debasishpradhan18",
+      // Optional: place your PDF in public/resume.pdf and set "/resume.pdf"
       resume: "",
     },
   },
