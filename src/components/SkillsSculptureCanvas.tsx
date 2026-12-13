@@ -114,6 +114,8 @@ function AmberOrbitalSculpture({
       </Float>
 
       <ContactShadows
+        frames={1}
+        resolution={256}
         position={[0, -1.85, 0]}
         opacity={0.26}
         scale={6.8}
@@ -141,7 +143,7 @@ export default function SkillsSculptureCanvas({
       <directionalLight position={[4, 6, 4]} intensity={1.85} color="#FFFCF8" />
       <pointLight position={[-4, -2, 3]} intensity={1.5} color="#F58A1F" />
 
-      <Environment resolution={256}>
+      <Environment resolution={128} frames={1}>
         <Lightformer
           form="circle"
           intensity={2.8}

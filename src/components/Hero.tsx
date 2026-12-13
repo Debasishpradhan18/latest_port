@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Code2, Cpu, Download, Terminal } from "lucide-react";
+import { Download } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { portfolioData } from "@/data/portfolio";
@@ -78,27 +78,21 @@ export function Hero({ resumeUrl }: { resumeUrl?: string | null }) {
     return () => ctx.revert();
   }, []);
 
-  const focusLabels = [
-    { label: "Web Development", Icon: Code2 },
-    { label: "Problem Solving", Icon: Terminal },
-    { label: "Computer Science", Icon: Cpu },
-  ];
-
   return (
     <section
       id="hero"
       ref={sectionRef}
       onPointerMove={handleHeroPointerMove}
       aria-label="Introduction"
-      className="relative overflow-hidden px-4 pt-26 pb-10 sm:px-6 sm:pt-30 sm:pb-14 lg:px-8 lg:pt-34 lg:pb-16"
+      className="relative overflow-hidden px-4 pt-26 pb-12 sm:px-6 sm:pt-30 sm:pb-16 lg:px-8 lg:pt-34 lg:pb-20"
     >
       {/* Subtle interactive background grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-65"
+        className="pointer-events-none absolute inset-0 opacity-60"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(65, 35, 15, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(65, 35, 15, 0.055) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(65, 35, 15, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(65, 35, 15, 0.05) 1px, transparent 1px)",
           backgroundSize: "52px 52px",
           maskImage:
             "radial-gradient(64% 62% at var(--hero-gx, 42%) var(--hero-gy, 46%), black 20%, transparent 82%)",
@@ -128,7 +122,6 @@ export function Hero({ resumeUrl }: { resumeUrl?: string | null }) {
           ref={textColRef}
           className="order-1 lg:order-2 lg:col-span-7 lg:pl-6 will-change-transform"
         >
-          {/* Elevated pill badge */}
           <div data-hero-stagger className="mb-6">
             <span className="soft-raised inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-tech-mono text-[11px] font-medium tracking-[0.18em] text-[#41230F] uppercase">
               <span className="h-2 w-2 rounded-full bg-[#F58A1F]" />
@@ -136,7 +129,6 @@ export function Hero({ resumeUrl }: { resumeUrl?: string | null }) {
             </span>
           </div>
 
-          {/* Main Heading */}
           <h1
             data-hero-stagger
             className="font-heading-sans text-[clamp(2.85rem,6.3vw,6.25rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-[#1C1009]"
@@ -148,7 +140,6 @@ export function Hero({ resumeUrl }: { resumeUrl?: string | null }) {
             </span>
           </h1>
 
-          {/* Professional Introduction */}
           <p
             data-hero-stagger
             className="mt-5 max-w-xl text-[clamp(1rem,1.2vw,1.22rem)] leading-[1.65] text-[#67594D]"
@@ -156,7 +147,6 @@ export function Hero({ resumeUrl }: { resumeUrl?: string | null }) {
             {identity.heroIntro}
           </p>
 
-          {/* Tactile Buttons */}
           <div
             data-hero-stagger
             className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center"
@@ -193,23 +183,12 @@ export function Hero({ resumeUrl }: { resumeUrl?: string | null }) {
             )}
           </div>
 
-          {/* Minimal Icon Labels */}
-          <div
+          <p
             data-hero-stagger
-            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#41230F]/10 pt-5"
+            className="mt-8 border-t border-[#41230F]/10 pt-5 font-tech-mono text-xs tracking-[0.14em] text-[#67594D] uppercase"
           >
-            {focusLabels.map(({ label, Icon }) => (
-              <div
-                key={label}
-                className="inline-flex items-center gap-2 text-xs font-medium text-[#67594D] sm:text-sm"
-              >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F3EDE4] text-[#41230F] shadow-[inset_0_1px_2px_rgba(65,35,15,0.08)]">
-                  <Icon className="h-3.5 w-3.5 text-[#F58A1F]" />
-                </span>
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
+            Web Development · Backend &amp; Databases · Problem Solving
+          </p>
         </div>
       </div>
     </section>

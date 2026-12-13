@@ -80,7 +80,7 @@ export function ProjectDeviceMockups({
               <span className="h-2.5 w-2.5 rounded-full bg-[#FFD5A2]" />
             </div>
             <span className="font-tech-mono rounded-full bg-[#F3EDE4] px-3 py-0.5 text-[9px] font-semibold tracking-[0.16em] text-[#67594D] uppercase">
-              Conceptual Mockup
+              Concept Preview
             </span>
           </div>
 
@@ -196,7 +196,7 @@ export function ProjectDeviceMockups({
               AURIX // SYSTEM
             </span>
             <span className="font-tech-mono rounded-full border border-white/20 bg-white/10 px-3 py-0.5 text-[9px] tracking-[0.16em] text-[#FFFCF8] uppercase backdrop-blur-md">
-              Conceptual Mockup
+              Concept Preview
             </span>
           </div>
 
@@ -248,7 +248,7 @@ export function ProjectDeviceMockups({
             </span>
           </div>
           <span className="font-tech-mono rounded-full bg-[#F3EDE4] px-2.5 py-0.5 text-[9px] font-semibold tracking-[0.14em] text-[#67594D] uppercase">
-            Conceptual Mockup
+            Concept Preview
           </span>
         </div>
 

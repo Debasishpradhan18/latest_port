@@ -29,16 +29,6 @@ class SculptureErrorBoundary extends Component<
   }
 }
 
-const ORBIT_COORDS: Array<{ top: string; left: string }> = [
-  { top: "11%", left: "50%" },
-  { top: "23%", left: "82%" },
-  { top: "50%", left: "86%" },
-  { top: "71%", left: "71%" },
-  { top: "71%", left: "29%" },
-  { top: "50%", left: "14%" },
-  { top: "23%", left: "18%" },
-];
-
 export function SkillsScene() {
   const sectionRef = useRef<HTMLElement>(null);
   const interactive = useInteractiveMotion();
@@ -94,7 +84,7 @@ export function SkillsScene() {
   const cssSculptureFallback = (
     <div
       aria-hidden="true"
-      className="h-44 w-44 rounded-[36%] bg-gradient-to-br from-[#FFD5A2] via-[#F58A1F]/80 to-[#41230F]/55 shadow-[0_24px_50px_rgba(245,138,31,0.3)] animate-[softFloat_6s_ease-in-out_infinite]"
+      className="h-44 w-44 rounded-full bg-gradient-to-br from-[#FFD5A2] via-[#F58A1F]/80 to-[#41230F]/55 shadow-[0_24px_50px_rgba(245,138,31,0.3)] animate-[softFloat_6s_ease-in-out_infinite]"
     />
   );
 
@@ -102,75 +92,26 @@ export function SkillsScene() {
     <section
       id="skills"
       ref={sectionRef}
-      aria-label="Technical skills showcase"
+      aria-label="Technical skills"
       className="relative px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
-      {/* Subtle radial peach glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-55 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(255, 213, 162, 0.7) 0%, rgba(245, 138, 31, 0.14) 55%, transparent 75%)",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1280px]">
-        {/* Header + Segmented Filter */}
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <div>
-            <span className="font-tech-mono text-xs font-semibold tracking-[0.22em] text-[#67594D] uppercase">
-              {skills.label}
-            </span>
-            <h2 className="font-heading-sans mt-3 text-[clamp(2.65rem,4.7vw,4.5rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-[#1C1009]">
-              <span className="block">{skills.headingTop}</span>
-              <span className="text-espresso-orange-gradient block pb-1">
-                {skills.headingBottom}
-              </span>
-            </h2>
-            <p className="mt-3 max-w-lg text-base leading-[1.65] text-[#67594D]">
-              {skills.subtitle}
-            </p>
-          </div>
-
-          <SkillsFilter selected={filter} onSelect={handleFilterChange} />
-        </div>
-
-        {/* Interactive Orbital 3D Stage (Desktop/Tablet) */}
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Left: Interactive 3D Amber Sculpture + Selected Skill Readout */}
         <div
           onPointerMove={handleStagePointerMove}
           onPointerLeave={() => setPointer({ x: 0, y: 0 })}
-          className="relative mt-12 hidden min-h-[600px] items-center justify-center rounded-[36px] border border-white/80 bg-[#FAF6EF]/65 pb-16 shadow-[0_24px_60px_rgba(65,35,15,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] md:flex"
+          className="relative order-2 flex min-h-[340px] items-center justify-center sm:min-h-[400px] lg:order-1 lg:col-span-5"
         >
-          {/* Decorative orbital rings */}
-          <svg
+          <div
             aria-hidden="true"
-            viewBox="0 0 800 540"
-            className="pointer-events-none absolute inset-0 h-full w-full -translate-y-4"
-          >
-            <ellipse
-              cx="400"
-              cy="255"
-              rx="310"
-              ry="185"
-              fill="none"
-              stroke="rgba(65, 35, 15, 0.11)"
-              strokeWidth="1.2"
-              strokeDasharray="6 6"
-            />
-            <ellipse
-              cx="400"
-              cy="255"
-              rx="220"
-              ry="130"
-              fill="none"
-              stroke="rgba(245, 138, 31, 0.22)"
-              strokeWidth="1"
-            />
-          </svg>
+            className="pointer-events-none absolute inset-0 rounded-full opacity-75 blur-3xl"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(255, 213, 162, 0.72) 0%, rgba(245, 138, 31, 0.16) 52%, transparent 76%)",
+            }}
+          />
 
-          {/* Central Translucent Amber 3D Sculpture */}
-          <div className="pointer-events-none relative z-10 flex h-[300px] w-[300px] -translate-y-4 items-center justify-center">
+          <div className="relative z-10 h-[300px] w-[300px] sm:h-[360px] sm:w-[360px]">
             <SculptureErrorBoundary fallback={cssSculptureFallback}>
               <SkillsSculptureCanvas
                 active={inView && interactive}
@@ -179,98 +120,84 @@ export function SkillsScene() {
             </SculptureErrorBoundary>
           </div>
 
-          {/* Orbital Technology Nodes */}
-          {skills.items.map((skill, idx) => {
-            const coords = ORBIT_COORDS[idx % ORBIT_COORDS.length];
-            const matchesFilter =
-              filter === "All" || skill.category === filter;
-            const isSelected = activeSkill?.id === skill.id;
-
-            return (
-              <button
-                key={skill.id}
-                type="button"
-                onClick={() => setSelectedSkillId(skill.id)}
-                aria-pressed={isSelected}
-                style={{ top: coords.top, left: coords.left }}
-                className={`group absolute z-20 -translate-x-1/2 -translate-y-1/2 flex items-center gap-2.5 rounded-full px-4 py-2.5 transition-all duration-300 ${
-                  isSelected
-                    ? "scale-105 bg-gradient-to-b from-[#41230F] to-[#1C1009] text-[#FFFCF8] shadow-[0_18px_36px_rgba(28,16,9,0.28),inset_0_1px_1px_rgba(255,213,162,0.35)]"
-                    : "luxury-glass text-[#1C1009] hover:-translate-y-1 hover:scale-105"
-                } ${matchesFilter ? "opacity-100" : "opacity-35"}`}
-              >
-                <span
-                  className={`flex h-8 w-8 items-center justify-center rounded-full ${
-                    isSelected ? "bg-[#FFFCF8]" : "bg-[#F3EDE4]"
-                  }`}
-                >
-                  <TechIcon icon={skill.icon} className="h-4 w-4" />
-                </span>
-                <span className="font-heading-sans whitespace-nowrap text-xs font-bold sm:text-sm">
-                  {skill.name}
-                </span>
-              </button>
-            );
-          })}
-
-          {/* Floating Glass Selected Technology Info Panel */}
           {activeSkill && (
             <div
               aria-live="polite"
-              className="luxury-glass absolute bottom-6 left-1/2 z-30 flex min-w-[290px] -translate-x-1/2 items-center gap-4 px-6 py-3.5"
+              className="luxury-glass absolute bottom-2 left-1/2 z-20 flex min-w-[240px] -translate-x-1/2 items-center gap-3.5 px-5 py-3"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F3EDE4] shadow-[inset_0_2px_4px_rgba(65,35,15,0.08)]">
-                <TechIcon icon={activeSkill.icon} className="h-6 w-6" />
-              </div>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3EDE4]">
+                <TechIcon icon={activeSkill.icon} className="h-5 w-5" />
+              </span>
               <div>
-                <span className="font-tech-mono text-[10px] font-medium tracking-[0.2em] text-[#F58A1F] uppercase">
+                <span className="font-tech-mono block text-[10px] font-semibold tracking-[0.18em] text-[#C85C0B] uppercase">
                   {activeSkill.category}
                 </span>
-                <h3 className="font-heading-sans text-base font-bold text-[#1C1009]">
+                <p className="font-heading-sans text-sm font-bold text-[#1C1009]">
                   {activeSkill.name}
-                </h3>
+                </p>
               </div>
             </div>
           )}
         </div>
 
-        {/* Lightweight Interactive Card Layout for Mobile / Compact Viewports */}
-        <div className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:hidden">
-          {filteredSkills.map((skill) => {
-            const isSelected = activeSkill?.id === skill.id;
-            return (
-              <button
-                key={skill.id}
-                type="button"
-                onClick={() => setSelectedSkillId(skill.id)}
-                className={`flex items-center gap-4 rounded-[22px] p-4 text-left transition-all duration-200 ${
-                  isSelected
-                    ? "bg-gradient-to-br from-[#41230F] to-[#1C1009] text-[#FFFCF8] shadow-[0_16px_32px_rgba(28,16,9,0.22)]"
-                    : "soft-raised text-[#1C1009]"
-                }`}
-              >
-                <span
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
-                    isSelected ? "bg-[#FFFCF8]" : "bg-[#F3EDE4]"
+        {/* Right: Editorial Heading, Filter, and Clean Interactive Skill Index */}
+        <div className="order-1 lg:order-2 lg:col-span-7">
+          <span className="font-tech-mono text-xs font-semibold tracking-[0.22em] text-[#67594D] uppercase">
+            {skills.label}
+          </span>
+          <h2 className="font-heading-sans mt-3 text-[clamp(2.5rem,4.5vw,4.25rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-[#1C1009]">
+            <span className="block">{skills.headingTop}</span>
+            <span className="text-espresso-orange-gradient block pb-1">
+              {skills.headingBottom}
+            </span>
+          </h2>
+          <p className="mt-3 max-w-xl text-base leading-[1.65] text-[#67594D]">
+            {skills.subtitle}
+          </p>
+
+          <div className="mt-7">
+            <SkillsFilter selected={filter} onSelect={handleFilterChange} />
+          </div>
+
+          {/* Clean Hairline Index (no heavy repetitive card boxes) */}
+          <div className="mt-6 divide-y divide-[#41230F]/10 border-t border-b border-[#41230F]/10">
+            {filteredSkills.map((skill) => {
+              const isSelected = activeSkill?.id === skill.id;
+              return (
+                <button
+                  key={skill.id}
+                  type="button"
+                  onClick={() => setSelectedSkillId(skill.id)}
+                  onMouseEnter={() => setSelectedSkillId(skill.id)}
+                  aria-pressed={isSelected}
+                  className={`group flex w-full items-center justify-between gap-4 px-3 py-3.5 text-left transition-colors duration-200 ${
+                    isSelected ? "bg-[#F3EDE4]/75" : "hover:bg-[#F3EDE4]/40"
                   }`}
                 >
-                  <TechIcon icon={skill.icon} className="h-5 w-5" />
-                </span>
-                <div>
+                  <span className="flex items-center gap-3.5">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFFCF8] shadow-[0_4px_10px_rgba(65,35,15,0.06)]">
+                      <TechIcon icon={skill.icon} className="h-4 w-4" />
+                    </span>
+                    <span
+                      className={`font-heading-sans text-base font-bold transition-colors sm:text-lg ${
+                        isSelected ? "text-[#1C1009]" : "text-[#41230F]/80"
+                      }`}
+                    >
+                      {skill.name}
+                    </span>
+                  </span>
+
                   <span
-                    className={`font-tech-mono text-[10px] tracking-[0.18em] uppercase ${
-                      isSelected ? "text-[#FFD5A2]" : "text-[#67594D]"
+                    className={`font-tech-mono text-[10px] font-semibold tracking-[0.18em] uppercase transition-colors ${
+                      isSelected ? "text-[#C85C0B]" : "text-[#67594D]"
                     }`}
                   >
                     {skill.category}
                   </span>
-                  <p className="font-heading-sans text-base font-bold">
-                    {skill.name}
-                  </p>
-                </div>
-              </button>
-            );
-          })}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

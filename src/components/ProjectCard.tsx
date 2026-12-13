@@ -52,9 +52,6 @@ export function ProjectCard({
   const hasTech = Boolean(project.technologies && project.technologies.length > 0);
   const hasGithub = Boolean(project.githubUrl && project.githubUrl.trim());
   const hasLive = Boolean(project.liveUrl && project.liveUrl.trim());
-  const hasProposed = Boolean(
-    project.proposedFeatures && project.proposedFeatures.length > 0,
-  );
 
   // Word-by-word reveal pulse when slide becomes active
   useEffect(() => {
@@ -99,7 +96,7 @@ export function ProjectCard({
       ref={cardRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`group/card relative overflow-hidden rounded-[32px] border border-white/85 p-6 backdrop-blur-[20px] transition-all duration-300 sm:p-9 lg:p-11 ${
+      className={`group/card relative overflow-hidden rounded-[32px] border border-white/85 p-6 backdrop-blur-[20px] transition-all duration-300 sm:p-8 lg:p-9 ${
         GRADIENT_THEMES[project.gradientTheme]
       } ${
         isActive
@@ -133,47 +130,30 @@ export function ProjectCard({
 
             <h3
               ref={titleWordsRef}
-              className="font-heading-sans mt-4 flex flex-wrap gap-x-2.5 text-3xl font-extrabold leading-[1.08] tracking-tight text-[#1C1009] sm:text-4xl lg:text-[42px]"
+              className="font-heading-sans mt-3.5 text-3xl font-extrabold leading-[1.08] tracking-tight text-[#1C1009] sm:text-4xl lg:text-[38px]"
             >
               {titleWords.map((word, idx) => (
-                <span
-                  key={`${word}-${idx}`}
-                  data-word
-                  className="inline-block will-change-transform"
-                  style={{
-                    transform: isActive
-                      ? "translate3d(0,0,0)"
-                      : "translate3d(0,8px,0)",
-                    opacity: isActive ? 1 : 0.72,
-                  }}
-                >
-                  {word}
-                </span>
+                <React.Fragment key={`${word}-${idx}`}>
+                  <span
+                    data-word
+                    className="inline-block will-change-transform"
+                    style={{
+                      transform: isActive
+                        ? "translate3d(0,0,0)"
+                        : "translate3d(0,8px,0)",
+                      opacity: isActive ? 1 : 0.72,
+                    }}
+                  >
+                    {word}
+                  </span>
+                  {idx < titleWords.length - 1 ? " " : ""}
+                </React.Fragment>
               ))}
             </h3>
 
             <p className="mt-4 text-sm leading-[1.68] text-[#67594D] sm:text-base">
               {project.description}
             </p>
-
-            {/* Proposed features clearly marked as concept scope until confirmed */}
-            {hasProposed && project.proposedFeatures && (
-              <div className="mt-4 rounded-2xl border border-[#41230F]/10 bg-[#FFFCF8]/60 p-3.5">
-                <span className="font-tech-mono block text-[10px] font-semibold tracking-[0.18em] text-[#67594D] uppercase">
-                  Proposed Concept Scope
-                </span>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {project.proposedFeatures.map((feat) => (
-                    <span
-                      key={feat}
-                      className="rounded-full border border-[#41230F]/10 bg-[#FAF6EF] px-2.5 py-0.5 text-[11px] font-medium text-[#41230F]"
-                    >
-                      {feat}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
 
             {/* Confirmed Technology Icons */}
             {hasTech && project.technologies && (
@@ -194,7 +174,7 @@ export function ProjectCard({
             )}
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[#41230F]/10 pt-5">
+          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#41230F]/10 pt-4">
             <PremiumButton
               variant="primary"
               showArrow

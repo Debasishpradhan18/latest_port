@@ -26,7 +26,6 @@ export interface SkillItem {
   name: string;
   category: SkillCategory;
   icon: SkillIconKey;
-  shortLabel: string;
 }
 
 export interface ProjectItem {
@@ -35,10 +34,6 @@ export interface ProjectItem {
   title: string;
   category: string;
   description: string;
-  /**
-   * Optional confirmed fields shown inside the full-screen presentation modal.
-   * Empty fields remain hidden until populated.
-   */
   extendedOverview?: string;
   problemStatement?: string;
   solution?: string;
@@ -48,23 +43,10 @@ export interface ProjectItem {
   technologies?: string[];
   filterCategories?: Exclude<ProjectFilterCategory, "All Projects">[];
   features?: string[];
-  /**
-   * Proposed conceptual features (rendered inside the concept mockup only until confirmed).
-   */
-  proposedFeatures?: string[];
   githubUrl?: string;
   liveUrl?: string;
   mockupType: "erp-dashboard" | "aurix-futuristic" | "expense-devices";
   gradientTheme: "amber-cream" | "smoky-espresso" | "peach-gold";
-}
-
-export interface JourneyStep {
-  id: string;
-  stepNumber: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  icon: SkillIconKey | "fullstack";
 }
 
 export interface ContactLinks {
@@ -88,38 +70,16 @@ export interface PortfolioConfig {
     education: string;
     heroBadge: string;
     heroIntro: string;
-    /**
-     * Place your cutout portrait at public/images/profile.png and set this to
-     * "/images/profile.png". Leave null to show the sculpted DP monogram fallback.
-     */
     portraitUrl: string | null;
     portraitAlt: string;
   };
   navigation: NavItem[];
-  marquee: {
-    rowOne: Array<{ name: string; icon: SkillIconKey }>;
-    rowTwo: Array<{ name: string; icon: "mongodb" | "mysql" | "ds" | "algo" }>;
-  };
   about: {
     label: string;
     headingTop: string;
     headingAccent: string;
-    paragraphs: string[];
-    backgroundPanel: {
-      title: string;
-      items: string[];
-    };
-    enjoyPanel: {
-      title: string;
-      items: string[];
-    };
-  };
-  journey: {
-    label: string;
-    headingTop: string;
-    headingAccent: string;
-    subtitle: string;
-    steps: JourneyStep[];
+    bio: string;
+    details: Array<{ label: string; value: string }>;
   };
   skills: {
     label: string;
@@ -134,11 +94,6 @@ export interface PortfolioConfig {
     headingBottom: string;
     subtitle: string;
     items: ProjectItem[];
-  };
-  contrastBanner: {
-    headingTop: string;
-    headingAccent: string;
-    statement: string;
   };
   contact: {
     label: string;
@@ -165,7 +120,7 @@ export const portfolioData: PortfolioConfig = {
     education: "Final-year B.Tech Computer Science Engineering student.",
     heroBadge: "FINAL-YEAR CSE STUDENT",
     heroIntro:
-      "I'm a software developer passionate about building web applications, solving problems and turning ideas into working software.",
+      "I'm a software developer focused on building reliable web applications, backend systems, and practical software through clean code.",
     portraitUrl: null,
     portraitAlt: "Portrait of Debasish Pradhan",
   },
@@ -176,181 +131,82 @@ export const portfolioData: PortfolioConfig = {
     { id: "projects", label: "Projects" },
     { id: "contact", label: "Contact" },
   ],
-  marquee: {
-    rowOne: [
-      { name: "Python", icon: "python" },
-      { name: "JavaScript", icon: "javascript" },
-      { name: "React", icon: "react" },
-      { name: "Express.js", icon: "express" },
-    ],
-    rowTwo: [
-      { name: "MongoDB", icon: "mongodb" },
-      { name: "MySQL", icon: "mysql" },
-      { name: "Data Structures", icon: "ds" },
-      { name: "Algorithms", icon: "algo" },
-    ],
-  },
   about: {
-    label: "01 — ABOUT ME",
+    label: "02 — ABOUT ME",
     headingTop: "Curious by nature.",
     headingAccent: "Developer by choice.",
-    paragraphs: [
-      "I'm Debasish Pradhan, a final-year B.Tech Computer Science Engineering student with a strong interest in software development and problem-solving.",
-      "I enjoy working with frontend technologies, backend systems and databases to understand how complete applications come together.",
-    ],
-    backgroundPanel: {
-      title: "My Background",
-      items: [
-        "B.Tech Computer Science Engineering",
-        "Final Year",
-        "Software Development",
-      ],
-    },
-    enjoyPanel: {
-      title: "What I Enjoy",
-      items: [
-        "Building web applications",
-        "Solving programming problems",
-        "Exploring backend development",
-        "Working with databases",
-      ],
-    },
-  },
-  journey: {
-    label: "02 — DEVELOPMENT JOURNEY",
-    headingTop: "From core logic to",
-    headingAccent: "complete applications.",
-    subtitle:
-      "A progressive path through computer science foundations and full-stack software engineering.",
-    steps: [
-      {
-        id: "programming-fundamentals",
-        stepNumber: "01",
-        title: "Programming Fundamentals",
-        subtitle: "Python & JavaScript",
-        description:
-          "Building clear algorithmic thinking, modular code structure, and strong language fundamentals.",
-        icon: "python",
-      },
-      {
-        id: "dsa",
-        stepNumber: "02",
-        title: "Data Structures and Algorithms",
-        subtitle: "Problem Solving",
-        description:
-          "Practicing structured problem-solving with trees, graphs, recursion, and complexity trade-offs.",
-        icon: "dsa",
-      },
-      {
-        id: "frontend-development",
-        stepNumber: "03",
-        title: "Frontend Development",
-        subtitle: "React.js",
-        description:
-          "Crafting responsive component architectures, intuitive state flows, and interactive user interfaces.",
-        icon: "react",
-      },
-      {
-        id: "backend-development",
-        stepNumber: "04",
-        title: "Backend Development",
-        subtitle: "Express.js",
-        description:
-          "Designing clean API endpoints, server-side validation, and structured application logic.",
-        icon: "express",
-      },
-      {
-        id: "database-management",
-        stepNumber: "05",
-        title: "Database Management",
-        subtitle: "MySQL & MongoDB",
-        description:
-          "Modeling relational schemas and flexible document collections for reliable application data.",
-        icon: "mysql",
-      },
-      {
-        id: "full-stack-projects",
-        stepNumber: "06",
-        title: "Full-Stack Projects",
-        subtitle: "End-to-End Systems",
-        description:
-          "Connecting interfaces, backend services, and databases into cohesive software applications.",
-        icon: "fullstack",
-      },
+    bio: "I'm Debasish Pradhan, a final-year Computer Science Engineering student based in Bhubaneswar. I enjoy building web applications and understanding how different parts of a system work together. I'm particularly interested in backend development, databases and problem-solving.",
+    details: [
+      { label: "Education", value: "B.Tech CSE · Final Year" },
+      { label: "Location", value: "Bhubaneswar, Odisha" },
+      { label: "Focus", value: "Backend, Databases & Problem-Solving" },
     ],
   },
   skills: {
-    label: "03 — MY TOOLKIT",
-    headingTop: "The tools behind",
-    headingBottom: "my work.",
+    label: "03 — SKILLS",
+    headingTop: "Core tools",
+    headingBottom: "I work with.",
     subtitle:
-      "Select a category or click any orbital node to inspect the core technologies I work with.",
+      "Languages, frameworks, and databases I use across software projects and problem-solving.",
     items: [
       {
         id: "python",
         name: "Python",
         category: "Programming",
         icon: "python",
-        shortLabel: "PY",
       },
       {
         id: "javascript",
         name: "JavaScript",
         category: "Programming",
         icon: "javascript",
-        shortLabel: "JS",
       },
       {
         id: "react",
         name: "React.js",
         category: "Frontend",
         icon: "react",
-        shortLabel: "RE",
       },
       {
         id: "express",
         name: "Express.js",
         category: "Backend",
         icon: "express",
-        shortLabel: "EX",
-      },
-      {
-        id: "mongodb",
-        name: "MongoDB",
-        category: "Databases",
-        icon: "mongodb",
-        shortLabel: "MG",
       },
       {
         id: "mysql",
         name: "MySQL",
         category: "Databases",
         icon: "mysql",
-        shortLabel: "SQL",
+      },
+      {
+        id: "mongodb",
+        name: "MongoDB",
+        category: "Databases",
+        icon: "mongodb",
       },
       {
         id: "dsa",
         name: "Data Structures and Algorithms",
-        category: "Programming",
+        category: "Computer Science",
         icon: "dsa",
-        shortLabel: "DSA",
       },
     ],
   },
   projects: {
-    label: "04 — SELECTED PROJECTS",
-    headingTop: "Ideas turned",
-    headingBottom: "into reality.",
+    label: "04 — PROJECTS",
+    headingTop: "Selected",
+    headingBottom: "works.",
     subtitle:
-      "Scroll vertically to travel horizontally through interactive 3D project presentations.",
+      "Scroll through each project to explore its interface concept and architecture.",
     items: [
       {
         id: "erp-system",
         number: "01",
         title: "ERP System",
-        category: "Software Engineering",
+        category: "Software Project",
         description:
-          "Enterprise Resource Planning software project by Debasish Pradhan.",
+          "An enterprise resource planning software project focused on structured operational workflows and organized data management.",
         extendedOverview: "",
         problemStatement: "",
         solution: "",
@@ -369,8 +225,9 @@ export const portfolioData: PortfolioConfig = {
         id: "aurix",
         number: "02",
         title: "Aurix",
-        category: "Software Application",
-        description: "Software application project by Debasish Pradhan.",
+        category: "Software Project",
+        description:
+          "A modern software application project exploring clean interface design and structured system behavior.",
         extendedOverview: "",
         problemStatement: "",
         solution: "",
@@ -391,7 +248,7 @@ export const portfolioData: PortfolioConfig = {
         title: "Smart Expense Tracker",
         category: "Financial Dashboard Concept",
         description:
-          "Financial dashboard concept exploring personal income tracking, monthly spending analytics, and savings visibility.",
+          "A personal finance dashboard concept built around income and expense tracking, category breakdowns, budgets, and savings visibility.",
         extendedOverview: "",
         problemStatement: "",
         solution: "",
@@ -401,15 +258,6 @@ export const portfolioData: PortfolioConfig = {
         technologies: [],
         filterCategories: [],
         features: [],
-        proposedFeatures: [
-          "Income and expense management",
-          "Monthly spending analytics",
-          "Category-wise expense breakdown",
-          "Budget management",
-          "Interactive financial charts",
-          "Transaction history",
-          "Savings overview",
-        ],
         githubUrl: "",
         liveUrl: "",
         mockupType: "expense-devices",
@@ -417,14 +265,8 @@ export const portfolioData: PortfolioConfig = {
       },
     ],
   },
-  contrastBanner: {
-    headingTop: "Always learning.",
-    headingAccent: "Always building.",
-    statement:
-      "Every project is an opportunity to learn something new, improve my approach and become a better developer.",
-  },
   contact: {
-    label: "05 — GET IN TOUCH",
+    label: "05 — CONTACT",
     headingLine1: "Let's build",
     headingLine2: "something",
     headingAccent: "together.",
@@ -440,7 +282,6 @@ export const portfolioData: PortfolioConfig = {
       email: "debasishpradhan826@gmail.com",
       linkedin: "https://www.linkedin.com/in/debasish-pradhan-a142b2329/",
       github: "https://github.com/Debasishpradhan18",
-      // Optional: place your PDF in public/resume.pdf and it will auto-activate
       resume: "",
     },
   },

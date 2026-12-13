@@ -80,7 +80,7 @@ export default function ContactBackdropCanvas({
       <directionalLight position={[4, 5, 4]} intensity={1.7} color="#FFFCF8" />
       <pointLight position={[-3, -2, 3]} intensity={1.4} color="#F58A1F" />
 
-      <Environment resolution={128}>
+      <Environment resolution={64} frames={1}>
         <Lightformer
           form="circle"
           intensity={2.4}

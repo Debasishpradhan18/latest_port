@@ -246,7 +246,7 @@ export function HorizontalProjects() {
         tabIndex={0}
         onKeyDown={handleKeyDown}
         aria-label="Selected projects"
-        className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-4 pt-24 pb-10 focus:outline-none sm:px-6 sm:pt-26 sm:pb-12 lg:px-8"
+        className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-4 pt-20 pb-8 focus:outline-none sm:px-6 sm:pt-24 sm:pb-10 lg:px-8"
       >
         <div className="mx-auto w-full max-w-[1280px]">
           {/* Header + Filter Pills + Counter */}
@@ -267,35 +267,37 @@ export function HorizontalProjects() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 lg:flex-col lg:items-end">
-              {/* Premium Glass Pill Filters */}
-              <div
-                role="tablist"
-                aria-label="Filter projects"
-                className="soft-recessed inline-flex flex-wrap items-center gap-1 rounded-full p-1"
-              >
-                {availableFilters.map((filter) => {
-                  const active = selectedFilter === filter;
-                  return (
-                    <button
-                      key={filter}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => {
-                        setSelectedFilter(filter);
-                        setProgress(0);
-                      }}
-                      className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-200 sm:text-sm ${
-                        active
-                          ? "bg-gradient-to-b from-[#41230F] to-[#1C1009] text-[#FFFCF8] shadow-[0_8px_18px_rgba(28,16,9,0.22)]"
-                          : "text-[#67594D] hover:text-[#1C1009]"
-                      }`}
-                    >
-                      {filter}
-                    </button>
-                  );
-                })}
-              </div>
+              {/* Premium Glass Pill Filters (shown when confirmed technologies exist) */}
+              {availableFilters.length > 1 && (
+                <div
+                  role="tablist"
+                  aria-label="Filter projects"
+                  className="soft-recessed inline-flex flex-wrap items-center gap-1 rounded-full p-1"
+                >
+                  {availableFilters.map((filter) => {
+                    const active = selectedFilter === filter;
+                    return (
+                      <button
+                        key={filter}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => {
+                          setSelectedFilter(filter);
+                          setProgress(0);
+                        }}
+                        className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-200 sm:text-sm ${
+                          active
+                            ? "bg-gradient-to-b from-[#41230F] to-[#1C1009] text-[#FFFCF8] shadow-[0_8px_18px_rgba(28,16,9,0.22)]"
+                            : "text-[#67594D] hover:text-[#1C1009]"
+                        }`}
+                      >
+                        {filter}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               <div className="flex items-center gap-3">
                 <span className="font-tech-mono mr-1 text-sm font-semibold tracking-[0.18em] text-[#1C1009]">
@@ -336,11 +338,11 @@ export function HorizontalProjects() {
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
               onPointerLeave={handlePointerUp}
-              className="relative mt-7 h-[500px] w-full cursor-grab select-none active:cursor-grabbing lg:h-[520px]"
+              className="relative mt-6 h-[490px] w-full cursor-grab select-none active:cursor-grabbing lg:h-[510px]"
               style={{ perspective: "1600px" }}
             >
               <div
-                className="relative flex h-full w-full items-center"
+                className="relative flex h-full w-full items-start pt-1"
                 style={{ transformStyle: "preserve-3d" }}
               >
                 {filteredProjects.map((project, idx) => {
@@ -366,7 +368,7 @@ export function HorizontalProjects() {
                     >
                       <ProjectCard
                         project={project}
-                        isActive={absOffset < 0.45}
+                        isActive={absOffset < 0.52}
                         parallaxOffset={offset * -22}
                         onOpenDetails={setSelectedProject}
                       />

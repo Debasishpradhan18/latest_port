@@ -731,16 +731,13 @@ export function Contact() {
               </div>
 
               <div className="space-y-4">
-                {/* 01. Full Name */}
+                {/* Full Name */}
                 <div className="group">
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-wide text-[#41230F] transition-colors group-focus-within:text-[#C85C0B]"
+                    className="mb-1.5 block text-xs font-semibold tracking-wide text-[#41230F] transition-colors group-focus-within:text-[#C85C0B]"
                   >
-                    <span className="font-tech-mono text-[10px] text-[#F58A1F]">
-                      01
-                    </span>
-                    <span>Full Name</span>
+                    Full Name
                   </label>
                   <input
                     id="contact-name"
@@ -771,16 +768,13 @@ export function Contact() {
                   )}
                 </div>
 
-                {/* 02. Email Address */}
+                {/* Email Address */}
                 <div className="group">
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-wide text-[#41230F] transition-colors group-focus-within:text-[#C85C0B]"
+                    className="mb-1.5 block text-xs font-semibold tracking-wide text-[#41230F] transition-colors group-focus-within:text-[#C85C0B]"
                   >
-                    <span className="font-tech-mono text-[10px] text-[#F58A1F]">
-                      02
-                    </span>
-                    <span>Email Address</span>
+                    Email Address
                   </label>
                   <input
                     id="contact-email"
@@ -811,16 +805,13 @@ export function Contact() {
                   )}
                 </div>
 
-                {/* 03. Subject */}
+                {/* Subject */}
                 <div className="group">
                   <label
                     htmlFor="contact-subject"
-                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-wide text-[#41230F] transition-colors group-focus-within:text-[#C85C0B]"
+                    className="mb-1.5 block text-xs font-semibold tracking-wide text-[#41230F] transition-colors group-focus-within:text-[#C85C0B]"
                   >
-                    <span className="font-tech-mono text-[10px] text-[#F58A1F]">
-                      03
-                    </span>
-                    <span>Subject</span>
+                    Subject
                   </label>
                   <input
                     id="contact-subject"
@@ -850,16 +841,13 @@ export function Contact() {
                   )}
                 </div>
 
-                {/* 04. Message */}
+                {/* Message */}
                 <div className="group">
                   <label
                     htmlFor="contact-message"
-                    className="mb-1.5 flex items-center gap-2 text-xs font-semibold tracking-wide text-[#41230F] transition-colors group-focus-within:text-[#C85C0B]"
+                    className="mb-1.5 block text-xs font-semibold tracking-wide text-[#41230F] transition-colors group-focus-within:text-[#C85C0B]"
                   >
-                    <span className="font-tech-mono text-[10px] text-[#F58A1F]">
-                      04
-                    </span>
-                    <span>Message</span>
+                    Message
                   </label>
                   <textarea
                     id="contact-message"

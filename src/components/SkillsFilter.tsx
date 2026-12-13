@@ -2,17 +2,19 @@
 
 export type FilterTab =
   | "All"
+  | "Programming"
   | "Frontend"
   | "Backend"
   | "Databases"
-  | "Programming";
+  | "Computer Science";
 
-const TABS: FilterTab[] = [
-  "All",
-  "Frontend",
-  "Backend",
-  "Databases",
-  "Programming",
+const TABS: Array<{ id: FilterTab; label: string }> = [
+  { id: "All", label: "All" },
+  { id: "Programming", label: "Programming" },
+  { id: "Frontend", label: "Frontend" },
+  { id: "Backend", label: "Backend" },
+  { id: "Databases", label: "Databases" },
+  { id: "Computer Science", label: "CS" },
 ];
 
 interface SkillsFilterProps {
@@ -25,24 +27,24 @@ export function SkillsFilter({ selected, onSelect }: SkillsFilterProps) {
     <div
       role="tablist"
       aria-label="Filter skills by category"
-      className="soft-recessed inline-flex flex-wrap items-center gap-1.5 rounded-full p-1.5"
+      className="soft-recessed inline-flex flex-wrap items-center gap-1 rounded-full p-1.5"
     >
       {TABS.map((tab) => {
-        const active = selected === tab;
+        const active = selected === tab.id;
         return (
           <button
-            key={tab}
+            key={tab.id}
             type="button"
             role="tab"
             aria-selected={active}
-            onClick={() => onSelect(tab)}
-            className={`rounded-full px-4 py-2 text-xs font-semibold tracking-tight transition-colors duration-200 sm:px-5 sm:text-sm ${
+            onClick={() => onSelect(tab.id)}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-tight transition-colors duration-200 sm:px-4 sm:text-sm ${
               active
                 ? "bg-gradient-to-b from-[#41230F] to-[#1C1009] text-[#FFFCF8] shadow-[0_10px_22px_rgba(28,16,9,0.22),inset_0_1px_1px_rgba(255,213,162,0.3)]"
-                : "text-[#847568] hover:text-[#1C1009]"
+                : "text-[#67594D] hover:text-[#1C1009]"
             }`}
           >
-            {tab}
+            {tab.label}
           </button>
         );
       })}
