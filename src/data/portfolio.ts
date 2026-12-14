@@ -121,7 +121,7 @@ export const portfolioData: PortfolioConfig = {
     heroBadge: "FINAL-YEAR CSE STUDENT",
     heroIntro:
       "I'm a software developer focused on building reliable web applications, backend systems, and practical software through clean code.",
-    portraitUrl: null,
+    portraitUrl: "/images/profile.jpg",
     portraitAlt: "Portrait of Debasish Pradhan",
   },
   navigation: [

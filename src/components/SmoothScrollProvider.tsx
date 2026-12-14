@@ -6,19 +6,30 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface SmoothScrollContextValue {
-  scrollTo: (target: string | number | HTMLElement, offset?: number) => void;
+  scrollTo: (
+    target: string | number | HTMLElement,
+    offset?: number,
+    immediate?: boolean,
+  ) => void;
+  stopSmoothScroll: () => void;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
-  scrollTo: (target) => {
+  scrollTo: (target, offset = 0) => {
     if (typeof target === "number") {
-      window.scrollTo({ top: target, behavior: "smooth" });
+      window.scrollTo({ top: target + offset, behavior: "smooth" });
     } else if (typeof target === "string") {
-      document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+      const el = document.querySelector(target);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY + offset;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
     } else {
-      target.scrollIntoView({ behavior: "smooth" });
+      const y = target.getBoundingClientRect().top + window.scrollY + offset;
+      window.scrollTo({ top: y, behavior: "smooth" });
     }
   },
+  stopSmoothScroll: () => {},
 });
 
 export function useSmoothScroll() {
@@ -71,38 +82,65 @@ export function SmoothScrollProvider({
   }, []);
 
   const scrollTo = useCallback(
-    (target: string | number | HTMLElement, offset = 0) => {
+    (
+      target: string | number | HTMLElement,
+      offset = 0,
+      immediate = false,
+    ) => {
+      const resolvePinSpacer = (
+        input: string | number | HTMLElement,
+      ): number | HTMLElement => {
+        if (typeof input === "number") return input;
+        const el =
+          typeof input === "string"
+            ? (document.querySelector(input) as HTMLElement | null)
+            : input;
+        const spacer = el?.closest(".pin-spacer") as HTMLElement | null;
+        return spacer ?? el ?? 0;
+      };
+
+      const resolved = resolvePinSpacer(target);
+
       if (lenisRef.current) {
-        if (target === 0 && lenisRef.current.targetScroll === 0 && window.scrollY > 10) {
-          window.scrollTo({ top: 0, behavior: "smooth" });
+        if (
+          resolved === 0 &&
+          lenisRef.current.targetScroll === 0 &&
+          window.scrollY > 10
+        ) {
+          window.scrollTo({
+            top: 0,
+            behavior: immediate ? "auto" : "smooth",
+          });
           return;
         }
-        lenisRef.current.scrollTo(target, {
+        lenisRef.current.scrollTo(resolved, {
           offset,
-          duration: 1.05,
+          duration: immediate ? 0 : 0.95,
+          immediate,
           force: true,
         });
         return;
       }
 
-      if (typeof target === "number") {
-        window.scrollTo({ top: target + offset, behavior: "smooth" });
-      } else if (typeof target === "string") {
-        const el = document.querySelector(target);
-        if (el) {
-          const y = el.getBoundingClientRect().top + window.scrollY + offset;
-          window.scrollTo({ top: y, behavior: "smooth" });
-        }
+      const behavior: ScrollBehavior = immediate ? "auto" : "smooth";
+      if (typeof resolved === "number") {
+        window.scrollTo({ top: resolved + offset, behavior });
       } else {
-        const y = target.getBoundingClientRect().top + window.scrollY + offset;
-        window.scrollTo({ top: y, behavior: "smooth" });
+        const y = resolved.getBoundingClientRect().top + window.scrollY + offset;
+        window.scrollTo({ top: y, behavior });
       }
     },
     [],
   );
 
+  const stopSmoothScroll = useCallback(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(window.scrollY, { immediate: true, force: true });
+    }
+  }, []);
+
   return (
-    <SmoothScrollContext.Provider value={{ scrollTo }}>
+    <SmoothScrollContext.Provider value={{ scrollTo, stopSmoothScroll }}>
       {children}
     </SmoothScrollContext.Provider>
   );

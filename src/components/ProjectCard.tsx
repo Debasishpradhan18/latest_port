@@ -96,7 +96,7 @@ export function ProjectCard({
       ref={cardRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`group/card relative overflow-hidden rounded-[32px] border border-white/85 p-6 backdrop-blur-[20px] transition-all duration-300 sm:p-8 lg:p-9 ${
+      className={`group/card relative rounded-[28px] border border-white/85 px-5 py-5 backdrop-blur-[20px] transition-all duration-300 sm:rounded-[32px] sm:px-7 sm:py-6 lg:px-9 lg:py-[clamp(1.15rem,2.4dvh,2.25rem)] ${
         GRADIENT_THEMES[project.gradientTheme]
       } ${
         isActive
@@ -107,7 +107,7 @@ export function ProjectCard({
       {/* Dynamic cursor-following glass reflection */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[28px] transition-opacity duration-300 sm:rounded-[32px]"
         style={{
           opacity: "var(--ref-opacity, 0)",
           background:
@@ -115,12 +115,12 @@ export function ProjectCard({
         }}
       />
 
-      <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="relative z-10 grid grid-cols-1 items-center gap-5 sm:gap-7 lg:grid-cols-12 lg:gap-9">
         {/* LEFT SIDE: Number, Category, Word-by-Word Title, Description, Tech, Actions */}
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
             <div className="flex items-center gap-3">
-              <span className="font-heading-sans text-4xl font-extrabold leading-none tracking-tight text-[#41230F]/22 select-none sm:text-5xl">
+              <span className="font-heading-sans text-[clamp(1.75rem,3.4dvh,3rem)] font-extrabold leading-none tracking-tight text-[#41230F]/22 select-none">
                 {project.number}
               </span>
               <span className="soft-raised rounded-full px-3.5 py-1 font-tech-mono text-[10px] font-semibold tracking-[0.16em] text-[#C85C0B] uppercase">
@@ -130,7 +130,7 @@ export function ProjectCard({
 
             <h3
               ref={titleWordsRef}
-              className="font-heading-sans mt-3.5 text-3xl font-extrabold leading-[1.08] tracking-tight text-[#1C1009] sm:text-4xl lg:text-[38px]"
+              className="font-heading-sans mt-[clamp(0.5rem,1.4dvh,0.95rem)] text-[clamp(1.5rem,min(2.6vw,3.5dvh),2.35rem)] font-extrabold leading-[1.08] tracking-tight text-[#1C1009]"
             >
               {titleWords.map((word, idx) => (
                 <React.Fragment key={`${word}-${idx}`}>
@@ -151,13 +151,13 @@ export function ProjectCard({
               ))}
             </h3>
 
-            <p className="mt-4 text-sm leading-[1.68] text-[#67594D] sm:text-base">
+            <p className="mt-[clamp(0.5rem,1.4dvh,1rem)] text-[clamp(0.875rem,1.65dvh,1rem)] leading-[1.6] text-[#67594D]">
               {project.description}
             </p>
 
             {/* Confirmed Technology Icons */}
             {hasTech && project.technologies && (
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-3.5 flex flex-wrap gap-2">
                 {project.technologies.map((tech) => {
                   const iconKey = mapTechToIcon(tech);
                   return (
@@ -174,7 +174,7 @@ export function ProjectCard({
             )}
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#41230F]/10 pt-4">
+          <div className="mt-[clamp(0.85rem,2dvh,1.35rem)] flex flex-wrap items-center gap-3 border-t border-[#41230F]/10 pt-[clamp(0.75rem,1.6dvh,1.1rem)]">
             <PremiumButton
               variant="primary"
               showArrow

@@ -65,7 +65,9 @@ export function Navbar({ resumeUrl }: { resumeUrl?: string | null }) {
     if (id === "hero") {
       scrollTo(0);
     } else if (id === "projects") {
-      scrollTo(`#${id}`, 0);
+      const projectsEl = document.getElementById("projects");
+      const spacerEl = projectsEl?.closest(".pin-spacer") as HTMLElement | null;
+      scrollTo(spacerEl ?? projectsEl ?? `#${id}`, 0);
     } else {
       scrollTo(`#${id}`, -88);
     }

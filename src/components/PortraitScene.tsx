@@ -156,22 +156,23 @@ export function PortraitScene({ scrollProgress }: PortraitSceneProps) {
       >
         {hasPortrait && identity.portraitUrl ? (
           <div className="relative flex flex-col items-center">
-            <div className="relative h-[270px] w-[230px] rounded-[36px] bg-gradient-to-b from-[#FFD5A2]/55 via-[#F58A1F]/30 to-[#F3EDE4]/85 shadow-[0_28px_60px_rgba(65,35,15,0.18),inset_0_2px_2px_rgba(255,255,255,0.8)] sm:h-[320px] sm:w-[275px]" />
-            <div className="pointer-events-none absolute -top-12 bottom-0 flex items-end justify-center">
-              <Image
-                src={identity.portraitUrl}
-                alt={identity.portraitAlt}
-                width={320}
-                height={390}
-                priority
-                unoptimized
-                onError={() => setImgFailed(true)}
-                className="h-[320px] w-auto max-w-[290px] object-contain object-bottom drop-shadow-[0_22px_36px_rgba(28,16,9,0.22)] sm:h-[385px] sm:max-w-[340px]"
-              />
+            <div className="relative h-[320px] w-[268px] rounded-[32px] border border-white/95 bg-[#FFFCF8]/92 p-2.5 shadow-[0_32px_72px_rgba(65,35,15,0.22),0_10px_24px_rgba(245,138,31,0.14),inset_0_1px_1px_rgba(255,255,255,0.95)] sm:h-[380px] sm:w-[318px] sm:p-3">
+              <div className="relative h-full w-full overflow-hidden rounded-[24px]">
+                <Image
+                  src={identity.portraitUrl}
+                  alt={identity.portraitAlt}
+                  width={1024}
+                  height={1024}
+                  priority
+                  unoptimized
+                  onError={() => setImgFailed(true)}
+                  className="block h-full w-full object-cover object-top"
+                />
+              </div>
             </div>
             <div
               aria-hidden="true"
-              className="mt-3 h-4 w-48 rounded-full bg-[#41230F]/18 blur-md"
+              className="mt-4 h-4 w-48 rounded-full bg-[#41230F]/18 blur-md"
             />
           </div>
         ) : (

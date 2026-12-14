@@ -31,7 +31,7 @@ export function ProjectDeviceMockups({
 
   if (hasScreenshot && project.screenshotUrl) {
     return (
-      <div className="relative flex h-[300px] w-full items-center justify-center sm:h-[380px] lg:h-[420px]">
+      <div className="relative flex h-[250px] w-full items-center justify-center sm:h-[310px] md:h-[clamp(260px,42dvh,390px)]">
         <div
           className="relative h-full w-full overflow-hidden rounded-[26px] border border-white/85 bg-[#FFFCF8] p-2 shadow-[0_32px_70px_rgba(65,35,15,0.18)] transition-transform duration-500 ease-out group-hover/card:scale-[1.02]"
           style={{
@@ -60,12 +60,12 @@ export function ProjectDeviceMockups({
     const barHeights = [42, 68, 55, 86, 62, 92, 74];
     return (
       <div
-        className="relative flex h-[310px] w-full items-center justify-center sm:h-[380px] lg:h-[420px]"
+        className="relative flex w-full items-center justify-center py-2 sm:h-[320px] sm:py-0 md:h-[clamp(265px,42dvh,395px)]"
         style={{ perspective: "1300px" }}
       >
         {/* Floating Desktop Window */}
         <div
-          className="relative w-full max-w-[540px] rounded-[24px] border border-white/90 bg-[#FFFCF8]/92 p-4 shadow-[0_34px_75px_rgba(65,35,15,0.16),inset_0_1px_1px_rgba(255,255,255,1)] transition-transform duration-500 ease-out group-hover/card:scale-[1.02] sm:p-5"
+          className="relative w-full max-w-[520px] rounded-[24px] border border-white/90 bg-[#FFFCF8]/92 p-3.5 shadow-[0_34px_75px_rgba(65,35,15,0.16),inset_0_1px_1px_rgba(255,255,255,1)] transition-transform duration-500 ease-out group-hover/card:scale-[1.02] sm:p-4 lg:p-5"
           style={{
             transform: `rotateY(${isActive ? "-6deg" : "-12deg"}) rotateX(4deg) translate3d(${(
               parallaxOffset * 0.55
@@ -106,7 +106,7 @@ export function ProjectDeviceMockups({
                   </span>
                   <span className="h-2 w-10 rounded-full bg-[#F58A1F]/40" />
                 </div>
-                <div className="mt-3 flex h-20 items-end gap-2">
+                <div className="mt-2.5 flex h-[clamp(56px,9.5dvh,80px)] items-end gap-2">
                   {barHeights.map((h, i) => (
                     <div
                       key={i}
@@ -161,11 +161,11 @@ export function ProjectDeviceMockups({
   if (project.mockupType === "aurix-futuristic") {
     return (
       <div
-        className="relative flex h-[310px] w-full items-center justify-center sm:h-[380px] lg:h-[420px]"
+        className="relative flex w-full items-center justify-center py-2 sm:h-[320px] sm:py-0 md:h-[clamp(265px,42dvh,395px)]"
         style={{ perspective: "1300px" }}
       >
         <div
-          className="relative flex h-[285px] w-full max-w-[520px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#FFD5A2]/30 bg-gradient-to-br from-[#1C1009] via-[#2E170B] to-[#41230F] p-5 text-[#FFFCF8] shadow-[0_34px_80px_rgba(28,16,9,0.34),inset_0_1px_1px_rgba(255,213,162,0.28)] transition-transform duration-500 ease-out group-hover/card:scale-[1.02] sm:h-[340px] sm:p-6"
+          className="relative flex h-[245px] w-full max-w-[510px] flex-col justify-between overflow-hidden rounded-[26px] border border-[#FFD5A2]/30 bg-gradient-to-br from-[#1C1009] via-[#2E170B] to-[#41230F] p-4 text-[#FFFCF8] shadow-[0_34px_80px_rgba(28,16,9,0.34),inset_0_1px_1px_rgba(255,213,162,0.28)] transition-transform duration-500 ease-out group-hover/card:scale-[1.02] sm:h-[300px] sm:p-5 md:h-[clamp(250px,38dvh,340px)]"
           style={{
             transform: `rotateY(${isActive ? "-6deg" : "-12deg"}) rotateX(4deg) translate3d(${(
               parallaxOffset * 0.55
@@ -202,11 +202,11 @@ export function ProjectDeviceMockups({
 
           {/* Layered 3D Glass Rings & Core */}
           <div className="relative z-10 my-auto flex items-center justify-center">
-            <div className="relative flex h-40 w-40 items-center justify-center sm:h-44 sm:w-44">
+            <div className="relative flex h-[clamp(112px,18dvh,168px)] w-[clamp(112px,18dvh,168px)] items-center justify-center">
               <div className="absolute inset-0 rounded-full border border-[#FFD5A2]/45 shadow-[0_0_40px_rgba(245,138,31,0.28)] animate-[softFloat_6s_ease-in-out_infinite]" />
-              <div className="absolute inset-4 rotate-45 rounded-[26px] border border-white/25 bg-white/[0.08] backdrop-blur-xl" />
-              <div className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-[#FFD5A2]/50 bg-gradient-to-br from-[#FFA743] to-[#F58218] shadow-[0_14px_32px_rgba(245,138,31,0.45)]">
-                <span className="font-heading-sans text-2xl font-extrabold text-[#1C1009]">
+              <div className="absolute inset-3.5 rotate-45 rounded-[24px] border border-white/25 bg-white/[0.08] backdrop-blur-xl" />
+              <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-[#FFD5A2]/50 bg-gradient-to-br from-[#FFA743] to-[#F58218] shadow-[0_14px_32px_rgba(245,138,31,0.45)] sm:h-20 sm:w-20">
+                <span className="font-heading-sans text-xl font-extrabold text-[#1C1009] sm:text-2xl">
                   AX
                 </span>
               </div>
@@ -228,12 +228,12 @@ export function ProjectDeviceMockups({
 
   return (
     <div
-      className="relative flex h-[320px] w-full items-center justify-center sm:h-[390px] lg:h-[430px]"
+      className="relative flex w-full items-center justify-center py-2 sm:h-[330px] sm:py-0 md:h-[clamp(270px,42dvh,400px)]"
       style={{ perspective: "1300px" }}
     >
       {/* Floating Desktop Analytics Frame */}
       <div
-        className="relative w-[92%] max-w-[490px] -translate-x-4 rounded-[24px] border border-white/90 bg-[#FFFCF8]/94 p-4 shadow-[0_32px_70px_rgba(65,35,15,0.15),inset_0_1px_1px_rgba(255,255,255,1)] transition-transform duration-500 ease-out group-hover/card:scale-[1.02] sm:p-5"
+        className="relative w-[92%] max-w-[480px] -translate-x-2 rounded-[24px] border border-white/90 bg-[#FFFCF8]/94 p-3.5 shadow-[0_32px_70px_rgba(65,35,15,0.15),inset_0_1px_1px_rgba(255,255,255,1)] transition-transform duration-500 ease-out group-hover/card:scale-[1.02] sm:-translate-x-4 sm:p-4 lg:p-5"
         style={{
           transform: `rotateY(${isActive ? "-5deg" : "-11deg"}) rotateX(3deg) translate3d(${(
             parallaxOffset * 0.45
@@ -258,7 +258,7 @@ export function ProjectDeviceMockups({
             <span className="font-tech-mono block text-[9px] font-semibold tracking-wider text-[#67594D] uppercase">
               Monthly Analytics
             </span>
-            <div className="mt-3 flex h-24 items-end gap-2">
+            <div className="mt-2.5 flex h-[clamp(62px,10.5dvh,92px)] items-end gap-2">
               {monthlyBars.map((bar, idx) => (
                 <div
                   key={idx}
