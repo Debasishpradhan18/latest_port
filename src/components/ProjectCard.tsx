@@ -151,21 +151,21 @@ export function ProjectCard({
               ))}
             </h3>
 
-            <p className="mt-[clamp(0.5rem,1.4dvh,1rem)] text-[clamp(0.875rem,1.65dvh,1rem)] leading-[1.6] text-[#67594D]">
+            <p className="mt-[clamp(0.45rem,1.2dvh,0.9rem)] text-[clamp(0.84rem,1.5dvh,0.98rem)] leading-[1.55] text-[#67594D]">
               {project.description}
             </p>
 
-            {/* Confirmed Technology Icons */}
+            {/* Confirmed Technology Stack */}
             {hasTech && project.technologies && (
-              <div className="mt-3.5 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-1.5">
                 {project.technologies.map((tech) => {
                   const iconKey = mapTechToIcon(tech);
                   return (
                     <span
                       key={tech}
-                      className="soft-raised inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-tech-mono text-[11px] font-medium text-[#41230F]"
+                      className="soft-raised inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-tech-mono text-[10px] font-medium text-[#41230F]"
                     >
-                      {iconKey && <TechIcon icon={iconKey} className="h-3.5 w-3.5" />}
+                      {iconKey && <TechIcon icon={iconKey} className="h-3 w-3" />}
                       <span>{tech}</span>
                     </span>
                   );
@@ -174,12 +174,12 @@ export function ProjectCard({
             )}
           </div>
 
-          <div className="mt-[clamp(0.85rem,2dvh,1.35rem)] flex flex-wrap items-center gap-3 border-t border-[#41230F]/10 pt-[clamp(0.75rem,1.6dvh,1.1rem)]">
+          <div className="mt-[clamp(0.75rem,1.6dvh,1.25rem)] flex flex-wrap items-center gap-2.5 border-t border-[#41230F]/10 pt-[clamp(0.65rem,1.4dvh,1rem)]">
             <PremiumButton
               variant="primary"
               showArrow
               onClick={() => onOpenDetails(project)}
-              className="px-5 py-2.5 text-xs sm:text-sm"
+              className="px-4 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-xs"
             >
               View Details
             </PremiumButton>
@@ -190,9 +190,9 @@ export function ProjectCard({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 text-xs sm:text-sm"
+                className="px-4 py-2 text-xs sm:px-4 sm:py-2.5 sm:text-xs"
               >
-                <span className="inline-flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5">
                   <SiGithub className="h-3.5 w-3.5" />
                   <span>GitHub</span>
                 </span>
@@ -205,7 +205,7 @@ export function ProjectCard({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 text-xs sm:text-sm"
+                className="px-4 py-2 text-xs sm:px-4 sm:py-2.5 sm:text-xs"
               >
                 <span className="inline-flex items-center gap-1.5">
                   <span>Live Demo</span>

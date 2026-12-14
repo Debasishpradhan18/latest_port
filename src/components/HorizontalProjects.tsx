@@ -441,7 +441,7 @@ export function HorizontalProjects() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 md:flex-col md:items-end">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 md:flex-col md:items-end">
               {/* Premium Glass Pill Filters (shown when >1 filter applies) */}
               {availableFilters.length > 1 && (
                 <div
@@ -461,7 +461,7 @@ export function HorizontalProjects() {
                           setSelectedFilter(filter);
                           setProgress(0);
                         }}
-                        className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-200 sm:text-sm ${
+                        className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors duration-200 sm:px-3.5 sm:text-xs ${
                           active
                             ? "bg-gradient-to-b from-[#41230F] to-[#1C1009] text-[#FFFCF8] shadow-[0_8px_18px_rgba(28,16,9,0.22)]"
                             : "text-[#67594D] hover:text-[#1C1009]"
