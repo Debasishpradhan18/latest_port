@@ -245,6 +245,26 @@ body {
   }
 }
 
+@keyframes badgeFloatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes badgeFloatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
 /* Normal pointer behavior */
 a[href],
 button:not(:disabled),
@@ -283,9 +303,19 @@ button:not(:disabled),
   outline-offset: 3px;
 }
 
+.hero-badge-float-a {
+  animation: badgeFloatA 5.4s ease-in-out infinite;
+}
+
+.hero-badge-float-b {
+  animation: badgeFloatB 6.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track-left,
-  .marquee-track-right {
+  .marquee-track-right,
+  .hero-badge-float-a,
+  .hero-badge-float-b {
     animation: none !important;
   }
   .btn-primary-tactile,

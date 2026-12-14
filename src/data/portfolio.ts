@@ -120,7 +120,7 @@ export const portfolioData: PortfolioConfig = {
     education: "Final-year B.Tech Computer Science Engineering student.",
     heroBadge: "FINAL-YEAR CSE STUDENT",
     heroIntro:
-      "I'm a software developer focused on building reliable web applications, backend systems, and practical software through clean code.",
+      "I'm a software developer who enjoys building web applications, designing backend systems and solving real-world problems.",
     portraitUrl: "/images/profile.jpg",
     portraitAlt: "Portrait of Debasish Pradhan",
   },
