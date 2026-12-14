@@ -182,8 +182,8 @@ export function PortraitScene({ scrollProgress }: PortraitSceneProps) {
                 <img
                   src={identity.portraitUrl}
                   alt={identity.portraitAlt}
-                  width={1024}
-                  height={1024}
+                  width={431}
+                  height={450}
                   decoding="sync"
                   fetchPriority="high"
                   onError={() => setImgFailed(true)}
