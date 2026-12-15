@@ -447,7 +447,7 @@ export function HorizontalProjects() {
                 <div
                   role="tablist"
                   aria-label="Filter projects"
-                  className="soft-recessed inline-flex flex-wrap items-center gap-1 rounded-full p-1"
+                  className="soft-recessed inline-flex flex-wrap items-center gap-1 rounded-2xl p-1 sm:rounded-full"
                 >
                   {availableFilters.map((filter) => {
                     const active = selectedFilter === filter;

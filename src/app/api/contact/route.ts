@@ -61,6 +61,17 @@ function checkRateLimit(ip: string, now: number): { allowed: boolean; retryAfter
   return { allowed: true, retryAfterSec: 0 };
 }
 
+function pruneRateLimits(now: number) {
+  for (const [key, timestamps] of rateLimitStore.entries()) {
+    const active = timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+    if (active.length === 0) {
+      rateLimitStore.delete(key);
+    } else {
+      rateLimitStore.set(key, active);
+    }
+  }
+}
+
 function pruneDuplicates(now: number) {
   for (const [hash, ts] of duplicateStore.entries()) {
     if (now - ts >= DUPLICATE_TTL_MS) {
@@ -69,8 +80,25 @@ function pruneDuplicates(now: number) {
   }
 }
 
+export async function GET() {
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const smtpHost = process.env.SMTP_HOST?.trim();
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS?.trim();
+  const fromAddress = process.env.CONTACT_FROM_EMAIL?.trim() || smtpUser || "";
+
+  const resendReady = Boolean(resendApiKey && fromAddress);
+  const smtpReady = Boolean(smtpHost && smtpUser && smtpPass && fromAddress);
+
+  return NextResponse.json({
+    configured: resendReady || smtpReady,
+    provider: resendReady ? "resend" : smtpReady ? "smtp" : "none",
+  });
+}
+
 export async function POST(request: Request) {
   const now = Date.now();
+  pruneRateLimits(now);
   const clientIp = getClientIp(request);
 
   const rate = checkRateLimit(clientIp, now);

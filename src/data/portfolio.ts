@@ -276,8 +276,8 @@ export const portfolioData: PortfolioConfig = {
         problemStatement: "",
         solution: "",
         architectureDiagram: null,
-        screenshotUrl: null,
-        screenshots: [],
+        screenshotUrl: "/images/expense-tracker.png",
+        screenshots: ["/images/expense-tracker.png"],
         technologies: [
           "React.js",
           "Express.js",
